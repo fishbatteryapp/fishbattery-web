@@ -413,6 +413,124 @@
     });
   }
 
+  // ---------------- Signed-in devices ----------------
+  const sessionsSection = document.getElementById("sessionsSection");
+  const sessionsList = document.getElementById("sessionsList");
+  const sessionsRevokeOthers = document.getElementById("sessionsRevokeOthers");
+  const sessionsStatusText = document.getElementById("sessionsStatusText");
+
+  function setSessionsStatus(message) {
+    if (sessionsStatusText) sessionsStatusText.textContent = String(message || "");
+  }
+
+  function describeSessionDevice(item) {
+    if (item.client === "launcher") return "Fishbattery Launcher";
+    const ua = String(item.userAgent || "");
+    if (!ua) return "Unknown device";
+    const browser =
+      /Edg\//.test(ua) ? "Edge" :
+      /OPR\/|Opera/.test(ua) ? "Opera" :
+      /Firefox\//.test(ua) ? "Firefox" :
+      /Chrome\//.test(ua) ? "Chrome" :
+      /Safari\//.test(ua) ? "Safari" : "";
+    const os =
+      /Windows/.test(ua) ? "Windows" :
+      /Android/.test(ua) ? "Android" :
+      /iPhone|iPad|iOS/.test(ua) ? "iOS" :
+      /Mac OS X|Macintosh/.test(ua) ? "macOS" :
+      /Linux/.test(ua) ? "Linux" : "";
+    if (!browser) return os ? `Device on ${os}` : "Unknown device";
+    return os ? `${browser} on ${os}` : browser;
+  }
+
+  function formatSessionTime(ms) {
+    const value = Number(ms || 0);
+    if (!value) return "unknown";
+    const diff = Date.now() - value;
+    if (diff < 2 * 60_000) return "just now";
+    if (diff < 60 * 60_000) return `${Math.round(diff / 60_000)} min ago`;
+    if (diff < 48 * 60 * 60_000) return `${Math.round(diff / (60 * 60_000))} h ago`;
+    return new Date(value).toLocaleDateString();
+  }
+
+  function renderSessions(items) {
+    if (!sessionsList) return;
+    sessionsList.replaceChildren();
+    for (const item of items) {
+      const li = document.createElement("li");
+      li.className = "sessions-item";
+      const text = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = describeSessionDevice(item) + (item.current ? " (this browser)" : "");
+      const meta = document.createElement("span");
+      meta.className = "hint";
+      meta.textContent = ` · last active ${formatSessionTime(item.lastUsedAt)}${item.ip ? ` · ${item.ip}` : ""}`;
+      text.append(title, meta);
+      li.append(text);
+      if (!item.current) {
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.type = "button";
+        btn.textContent = "Sign out";
+        btn.addEventListener("click", async () => {
+          btn.disabled = true;
+          try {
+            await request(`/v1/auth/sessions/${encodeURIComponent(item.id)}`, {
+              method: "DELETE",
+              headers: { Authorization: `Bearer ${authToken}` }
+            });
+            setSessionsStatus("Device signed out.");
+            await refreshSessions();
+          } catch {
+            btn.disabled = false;
+            setSessionsStatus("Could not sign out that device. Please try again.");
+          }
+        });
+        li.append(btn);
+      }
+      sessionsList.append(li);
+    }
+    if (sessionsRevokeOthers) sessionsRevokeOthers.disabled = !items.some((item) => !item.current);
+  }
+
+  async function refreshSessions() {
+    if (!sessionsSection) return;
+    try {
+      const data = await request("/v1/auth/sessions", {
+        headers: { Authorization: `Bearer ${authToken}` }
+      });
+      const items = Array.isArray(data?.items) ? data.items : [];
+      sessionsSection.classList.remove("hidden");
+      renderSessions(items);
+    } catch (error) {
+      if (Number(error?.statusCode || 0) === 404) {
+        // API without session support yet.
+        sessionsSection.classList.add("hidden");
+        return;
+      }
+      setSessionsStatus("Could not load your devices right now.");
+    }
+  }
+
+  if (sessionsRevokeOthers) {
+    sessionsRevokeOthers.addEventListener("click", async () => {
+      sessionsRevokeOthers.disabled = true;
+      try {
+        const data = await request("/v1/auth/sessions/revoke-others", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${authToken}` }
+        });
+        // A browser still on an older token is moved onto a new session.
+        if (data?.accessToken) setAuthToken(data.accessToken);
+        setSessionsStatus("All other devices were signed out.");
+        await refreshSessions();
+      } catch {
+        sessionsRevokeOthers.disabled = false;
+        setSessionsStatus("Could not sign out other devices. Please try again.");
+      }
+    });
+  }
+
   async function loadSession() {
     // Pull current account and initialize all visible sections.
     setStatus("Loading your account...");
@@ -440,6 +558,7 @@
     }
     localStorage.setItem("fishbattery.account", JSON.stringify(account));
     await refreshDiscordLinkStatus();
+    await refreshSessions();
     setStatus("You are signed in.");
   }
 
@@ -605,6 +724,8 @@
           body: JSON.stringify({ currentPassword, newPassword })
         });
         if (updated?.accessToken) setAuthToken(updated.accessToken);
+        // Changing the password or 2FA signs out every other device.
+        void refreshSessions();
         if (updated?.account) localStorage.setItem("fishbattery.account", JSON.stringify(updated.account));
 
         if (currentPasswordInput) currentPasswordInput.value = "";
@@ -682,6 +803,8 @@
           body: JSON.stringify({ code })
         });
         if (data?.accessToken) setAuthToken(data.accessToken);
+        // Changing the password or 2FA signs out every other device.
+        void refreshSessions();
         if (data?.account) localStorage.setItem("fishbattery.account", JSON.stringify(data.account));
         hideTwofaSetupPanel();
         setTwofaStatus("Authenticator app enabled.");
@@ -731,6 +854,8 @@
           body: JSON.stringify({ currentPassword, code })
         });
         if (data?.accessToken) setAuthToken(data.accessToken);
+        // Changing the password or 2FA signs out every other device.
+        void refreshSessions();
         if (data?.account) localStorage.setItem("fishbattery.account", JSON.stringify(data.account));
         hideTwofaDisablePanel();
         setTwofaStatus("Authenticator app disabled.");

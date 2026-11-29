@@ -56,6 +56,30 @@
     localStorage.removeItem("fishbattery.account");
   }
 
+  // Ask the API to end this browser's session so the token stops working everywhere.
+  // Best effort with a short timeout: logging out locally must never be blocked.
+  async function endServerSession() {
+    const token = (localStorage.getItem("fishbattery.token") || "").trim();
+    if (!token) return;
+    const resolved = (localStorage.getItem("fishbattery.apiBaseResolved") || "").trim();
+    const base = resolved && API_BASES_DEFAULT.includes(resolved) ? resolved : API_BASES_DEFAULT[0];
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3000);
+    try {
+      await fetch(`${base}/v1/auth/logout`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: "{}",
+        keepalive: true,
+        signal: controller.signal
+      });
+    } catch {
+      // Offline or API unreachable: the local sign-out still happens.
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   // Escape untrusted text before interpolation into HTML strings.
   function escapeHtml(value) {
     return String(value || "")
@@ -357,7 +381,9 @@
     `;
     const logoutBtn = document.getElementById("topLogout");
     if (logoutBtn) {
-      logoutBtn.addEventListener("click", () => {
+      logoutBtn.addEventListener("click", async () => {
+        logoutBtn.disabled = true;
+        await endServerSession();
         clearSession();
         window.location.href = "./index.html";
       });

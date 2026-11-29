@@ -271,6 +271,25 @@
   });
 
   document.getElementById("signOut").addEventListener("click", async () => {
+    // End the session server-side (best effort), then clear local state.
+    const currentToken = (localStorage.getItem("fishbattery.token") || "").trim();
+    if (currentToken) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3000);
+      try {
+        await fetch(`${getApiBases()[0]}/v1/auth/logout`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${currentToken}`, "Content-Type": "application/json" },
+          body: "{}",
+          keepalive: true,
+          signal: controller.signal
+        });
+      } catch {
+        // Offline: local sign-out still happens.
+      } finally {
+        clearTimeout(timer);
+      }
+    }
     localStorage.removeItem("fishbattery.token");
     localStorage.removeItem("fishbattery.account");
     window.location.href = "./login.html";
