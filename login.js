@@ -266,16 +266,29 @@
       body: JSON.stringify({ state, code, redirectUri })
     });
 
-    if (!data?.accessToken) throw new Error("Google sign-in did not return a session token");
-    setAuthToken(data.accessToken);
-    if (data.account) localStorage.setItem("fishbattery.account", JSON.stringify(data.account));
     query.delete("code");
     query.delete("state");
     query.delete("scope");
     query.delete("authuser");
     query.delete("prompt");
+    query.delete("hd");
     sessionStorage.removeItem(GOOGLE_REDIRECT_STORAGE_KEY);
     window.history.replaceState({}, "", `${window.location.pathname}${query.toString() ? `?${query.toString()}` : ""}`);
+
+    // Accounts with 2FA still need their authenticator code after Google sign-in.
+    if (data?.requiresTwoFactor && data?.challengeToken) {
+      setMode("login");
+      pendingTwoFactorChallenge = String(data.challengeToken);
+      twoFactorField.classList.remove("hidden");
+      submitBtn.textContent = "Verify code";
+      write("Enter your 6-digit authenticator code to finish signing in with Google.");
+      twoFactorInput?.focus();
+      return;
+    }
+
+    if (!data?.accessToken) throw new Error("Google sign-in did not return a session token");
+    setAuthToken(data.accessToken);
+    if (data.account) localStorage.setItem("fishbattery.account", JSON.stringify(data.account));
     window.location.href = "./account.html";
   }
 
@@ -289,6 +302,9 @@
     if (lower.includes("2fa challenge is invalid or expired")) return "Your 2FA challenge expired. Sign in again.";
     if (lower.includes("failed to fetch") || lower.includes("name_not_resolved") || lower.includes("network")) {
       return "Cannot reach the server right now. Please try again in a minute.";
+    }
+    if (lower.includes("email address is not verified")) {
+      return "Your Google account's email isn't verified yet. Verify it with Google, or sign in with your email and password.";
     }
     if (lower.includes("google auth is not configured")) {
       return "Google sign-in is not configured yet.";
@@ -310,7 +326,8 @@
       const password = passwordInput.value;
       const displayName = displayNameInput.value.trim();
       const confirmPassword = confirmPasswordInput.value;
-      if (!email || !password) {
+      // The 2FA step (after a password or Google sign-in) only needs the code.
+      if (!pendingTwoFactorChallenge && (!email || !password)) {
         write("Please enter your email and password.");
         return;
       }
