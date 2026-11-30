@@ -23,16 +23,6 @@
   const submitBtn = document.getElementById("submitAuth");
   const googleAuthBtn = document.getElementById("googleAuth");
 
-  // API resolution:
-  // - Production URL is always available
-  // - Local URL is tried as fallback during local development
-  const PUBLIC_API_BASE = "https://fishbattery-auth-api-production.up.railway.app";
-  const isLocalDev =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1";
-  const API_BASES = isLocalDev
-    ? [PUBLIC_API_BASE, "http://localhost:3000"]
-    : [PUBLIC_API_BASE];
 
   let mode = "login";
   let pendingTwoFactorChallenge = "";
@@ -98,13 +88,7 @@
 
   // Order API bases so previously successful one is tried first.
   function getApiBases() {
-    const resolved = (localStorage.getItem("fishbattery.apiBaseResolved") || "").trim();
-    const out = [];
-    if (resolved && API_BASES.includes(resolved)) out.push(resolved);
-    for (const base of API_BASES) {
-      if (!out.includes(base)) out.push(base);
-    }
-    return out;
+    return window.FishbatteryConfig.getApiBases();
   }
 
   // Network request helper with base failover for connectivity issues.

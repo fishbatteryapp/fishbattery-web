@@ -1,7 +1,4 @@
 (function initAdvertiserDashboard() {
-  const PUBLIC_API_BASE = "https://fishbattery-auth-api-production.up.railway.app";
-  const isLocalDev = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-  const API_BASES = isLocalDev ? [PUBLIC_API_BASE, "http://localhost:3000"] : [PUBLIC_API_BASE];
   const $ = (id) => document.getElementById(id);
   const token = (localStorage.getItem("fishbattery.token") || "").trim();
   if (!token) { window.location.href = "./login.html"; return; }
@@ -59,11 +56,7 @@
   const state = { advertiser: null, placements: [], currentCampaignRows: [], campaignBudgets: [] };
 
   function getApiBases() {
-    const resolved = (localStorage.getItem("fishbattery.apiBaseResolved") || "").trim();
-    const out = [];
-    if (resolved && API_BASES.includes(resolved)) out.push(resolved);
-    for (const base of API_BASES) if (!out.includes(base)) out.push(base);
-    return out;
+    return window.FishbatteryConfig.getApiBases();
   }
   function setNotice(message) { if (ui.notice) ui.notice.textContent = String(message || ""); }
   function escapeHtml(value) { return String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }

@@ -14,14 +14,6 @@
   // AdSense bootstrap source.
   const ADSENSE_SRC =
     "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8826985281954941";
-  // Shared auth API base used for analytics ingestion.
-  const PUBLIC_API_BASE = "https://fishbattery-auth-api-production.up.railway.app";
-  const isLocalDev =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1";
-  const API_BASES_DEFAULT = isLocalDev
-    ? [PUBLIC_API_BASE, "http://localhost:3000"]
-    : [PUBLIC_API_BASE];
 
   // Keep one shared in-flight promise to avoid duplicate script insertions.
   let adsenseLoadPromise = null;
@@ -46,13 +38,7 @@
   }
 
   function getApiBases() {
-    const resolved = (localStorage.getItem("fishbattery.apiBaseResolved") || "").trim();
-    const out = [];
-    if (resolved && API_BASES_DEFAULT.includes(resolved)) out.push(resolved);
-    for (const base of API_BASES_DEFAULT) {
-      if (!out.includes(base)) out.push(base);
-    }
-    return out;
+    return window.FishbatteryConfig.getApiBases();
   }
 
   function getSessionId() {

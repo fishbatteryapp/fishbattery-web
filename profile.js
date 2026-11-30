@@ -3,22 +3,9 @@
 // - Preferred: stable profile id from ?u=... (fetched from API).
 // - Legacy fallback: compact snapshot payload from ?p=....
 
-const PUBLIC_API_BASE = "https://fishbattery-auth-api-production.up.railway.app";
-const isLocalDev =
-  window.location.hostname === "localhost" ||
-  window.location.hostname === "127.0.0.1";
-const API_BASES = isLocalDev
-  ? [PUBLIC_API_BASE, "http://localhost:3000"]
-  : [PUBLIC_API_BASE];
 
 function getApiBases() {
-  const resolved = (localStorage.getItem("fishbattery.apiBaseResolved") || "").trim();
-  const out = [];
-  if (resolved && API_BASES.includes(resolved)) out.push(resolved);
-  for (const base of API_BASES) {
-    if (!out.includes(base)) out.push(base);
-  }
-  return out;
+  return window.FishbatteryConfig.getApiBases();
 }
 
 async function requestPublicProfile(shareId) {

@@ -27,7 +27,10 @@ Then open:
 
 ## API configuration
 
-The site is wired to `https://fishbattery-auth-api-production.up.railway.app`.
+The API address is set in one place, `config.js` (`API_BASE`), which every page loads first.
+It currently points at `https://fishbattery-auth-api-production.up.railway.app`; when the site
+runs on `localhost`, a local API on `http://localhost:3000` is tried as a fallback. If you move
+the API to another host, also add the site's origin to the API's `CORS_ORIGIN`.
 
 Homepage behavior:
 - Primary download button tries to fetch latest stable Windows `.exe` from GitHub releases.
