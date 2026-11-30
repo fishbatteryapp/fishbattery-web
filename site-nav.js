@@ -37,15 +37,6 @@
 
   ensurePhotoCredit();
 
-  // Primary hosted API endpoint.
-  const PUBLIC_API_BASE = "https://fishbattery-auth-api-production.up.railway.app";
-  // Local development fallback logic.
-  const isLocalDev =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1";
-  const API_BASES_DEFAULT = isLocalDev
-    ? [PUBLIC_API_BASE, "http://localhost:3000"]
-    : [PUBLIC_API_BASE];
   // All pages that use this script provide an auth action container.
   const container = document.getElementById("authActions");
   if (!container) return;
@@ -61,8 +52,7 @@
   async function endServerSession() {
     const token = (localStorage.getItem("fishbattery.token") || "").trim();
     if (!token) return;
-    const resolved = (localStorage.getItem("fishbattery.apiBaseResolved") || "").trim();
-    const base = resolved && API_BASES_DEFAULT.includes(resolved) ? resolved : API_BASES_DEFAULT[0];
+    const base = window.FishbatteryConfig.primaryApiBase();
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 3000);
     try {
@@ -133,13 +123,7 @@
 
   // Prioritize previously successful API base for faster future calls.
   function getApiBases() {
-    const resolved = (localStorage.getItem("fishbattery.apiBaseResolved") || "").trim();
-    const out = [];
-    if (resolved && API_BASES_DEFAULT.includes(resolved)) out.push(resolved);
-    for (const base of API_BASES_DEFAULT) {
-      if (!out.includes(base)) out.push(base);
-    }
-    return out;
+    return window.FishbatteryConfig.getApiBases();
   }
 
   async function requestJson(path, init) {

@@ -45,16 +45,6 @@
   const discordUnlinkBtn = document.getElementById("discordUnlinkBtn");
   const discordStatusText = document.getElementById("discordStatusText");
 
-  // API base strategy:
-  // - Use production endpoint by default.
-  // - In localhost development, allow local API fallback.
-  const PUBLIC_API_BASE = "https://fishbattery-auth-api-production.up.railway.app";
-  const isLocalDev =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1";
-  const API_BASES = isLocalDev
-    ? [PUBLIC_API_BASE, "http://localhost:3000"]
-    : [PUBLIC_API_BASE];
   const DISCORD_REDIRECT_URI = `${window.location.origin}/discord-link.html`;
 
   let authToken = (localStorage.getItem("fishbattery.token") || "").trim();
@@ -371,14 +361,7 @@
   }
 
   function getApiBases() {
-    // Prefer most recently successful base first.
-    const resolved = (localStorage.getItem("fishbattery.apiBaseResolved") || "").trim();
-    const out = [];
-    if (resolved && API_BASES.includes(resolved)) out.push(resolved);
-    for (const base of API_BASES) {
-      if (!out.includes(base)) out.push(base);
-    }
-    return out;
+    return window.FishbatteryConfig.getApiBases();
   }
 
   async function request(path, init) {
