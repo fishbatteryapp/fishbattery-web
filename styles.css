@@ -39,7 +39,7 @@ body {
     radial-gradient(900px 500px at 100% -10%, rgba(49, 144, 212, 0.18), transparent 70%),
     radial-gradient(800px 500px at -10% 0%, rgba(35, 110, 180, 0.12), transparent 70%),
     linear-gradient(180deg, rgba(6, 20, 38, 0.44), rgba(4, 11, 24, 0.56)),
-    url("./assets/ali-abdul-rahman-Xva-TYqwHhA-unsplash.jpg") center center / cover no-repeat;
+    url("./assets/background-ocean.webp") center center / cover no-repeat;
 }
 
 /* Page/container primitives */
@@ -1350,6 +1350,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
 
 .home-page .hero-shot img {
   width: 100%;
+  height: auto;
   display: block;
   object-fit: cover;
 }
@@ -1435,6 +1436,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
 
 .home-page .panel-visual img {
   width: 100%;
+  height: auto;
   display: block;
   object-fit: cover;
 }
@@ -1630,7 +1632,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
     radial-gradient(760px 420px at 100% 20%, rgba(26, 83, 145, 0.18), transparent 72%),
     radial-gradient(760px 420px at 0% 22%, rgba(17, 69, 127, 0.16), transparent 72%),
     linear-gradient(180deg, rgba(6, 20, 43, 0.42), rgba(4, 11, 24, 0.56)),
-    url("./assets/ali-abdul-rahman-Xva-TYqwHhA-unsplash.jpg") center center / cover no-repeat fixed;
+    url("./assets/background-ocean.webp") center center / cover no-repeat fixed;
 }
 
 .download-page .page {
@@ -2188,7 +2190,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
     radial-gradient(900px 520px at 60% -18%, rgba(47, 137, 206, 0.24), transparent 70%),
     radial-gradient(780px 440px at 0% 26%, rgba(17, 71, 134, 0.16), transparent 72%),
     linear-gradient(180deg, rgba(6, 23, 45, 0.42), rgba(4, 16, 32, 0.56)),
-    url("./assets/ali-abdul-rahman-Xva-TYqwHhA-unsplash.jpg") center center / cover no-repeat fixed;
+    url("./assets/background-ocean.webp") center center / cover no-repeat fixed;
 }
 
 .ads-hero {

@@ -170,15 +170,33 @@ function releasePage(template, release, newer, older) {
   const jsonLd = JSON.stringify(
     {
       "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      headline: title,
-      datePublished: release.date,
-      dateModified: release.date,
-      url,
-      mainEntityOfPage: url,
-      description,
-      author: { "@type": "Organization", name: "Fishbattery", url: `${SITE}/` },
-      publisher: { "@type": "Organization", name: "Fishbattery", url: `${SITE}/` },
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          headline: title,
+          datePublished: release.date,
+          dateModified: release.date,
+          url,
+          mainEntityOfPage: url,
+          description,
+          image: `${SITE}/assets/og-image.jpg`,
+          author: { "@type": "Organization", name: "Fishbattery", url: `${SITE}/` },
+          publisher: {
+            "@type": "Organization",
+            name: "Fishbattery",
+            url: `${SITE}/`,
+            logo: { "@type": "ImageObject", url: `${SITE}/assets/branding/Fishbattery_Logo_Full.png` },
+          },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+            { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+            { "@type": "ListItem", position: 3, name: `v${release.version}`, item: url },
+          ],
+        },
+      ],
     },
     null,
     2
