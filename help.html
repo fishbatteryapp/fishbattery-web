@@ -54,15 +54,21 @@
           <h3>Launcher won’t start</h3>
           <p>
             Try restarting your PC first. If the issue persists, reinstall the launcher and ensure your system meets the requirements.
-            If you’re on Windows, SmartScreen may appear for new/uncommon apps — that’s normal for unsigned builds.
           </p>
+
+          <h3>Security warnings when installing</h3>
+          <ul>
+            <li><strong>Windows:</strong> the installer is code-signed, so Windows shows the verified publisher. If SmartScreen still warns that the app is uncommon, choose <em>More info &gt; Run anyway</em>. Only install files from the <a href="./download.html">Download</a> page.</li>
+            <li><strong>macOS:</strong> the app isn't notarized by Apple yet, so macOS blocks it on first launch. Open <em>System Settings &gt; Privacy &amp; Security</em> and choose <em>Open Anyway</em> next to Fishbattery Launcher.</li>
+            <li><strong>Linux:</strong> make the AppImage executable (<code>chmod +x</code>) before running it, or install the <code>.deb</code> package.</li>
+          </ul>
 
           <h3>Mods not working</h3>
           <p>
             Most mod issues come from mismatched loaders or versions. Double-check:
           </p>
           <ul>
-            <li>You installed mods for the correct loader (Fabric vs NeoForge)</li>
+            <li>You installed mods for the correct loader (Fabric, Quilt, Forge or NeoForge; see <a href="./docs-loaders.html">Mod loaders</a>)</li>
             <li>All mods match your Minecraft version</li>
             <li>Required dependencies are installed</li>
           </ul>
@@ -80,7 +86,18 @@
 
           <h3>Cloud sync not updating</h3>
           <p>
-            Make sure you’re online and logged in. Sync can take a few seconds — closing and reopening the launcher can trigger a refresh.
+            Make sure you’re online and logged in. Synced worlds are checked every 5 minutes; closing and reopening the launcher triggers a refresh.
+            See <a href="./docs-cloud-sync.html">Cloud world sync</a> for limits and conflicts.
+          </p>
+
+          <h3>Friends can’t join my world</h3>
+          <p>
+            Use the built-in Playit tunnels instead of port forwarding. See <a href="./docs-multiplayer.html">Multiplayer with Playit</a>.
+          </p>
+
+          <h3>My cape doesn’t show in-game</h3>
+          <p>
+            Fishbattery capes show in Fabric and Quilt instances on Minecraft 1.20 and newer. See <a href="./docs-capes.html">Capes</a>.
           </p>
 
           <h2>Contact</h2>
