@@ -103,6 +103,9 @@ const plain = (md) =>
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
 const pageName = (version) => `${PAGE_PREFIX}${version.replace(/\./g, "-")}.html`;
+// Public URL of a page. Cloudflare Pages serves /page.html at /page (it redirects the .html form),
+// so canonical, sitemap and feed URLs leave the extension off.
+const pageUrl = (file) => `${SITE}/${file.replace(/\.html$/, "")}`;
 
 function formatDate(iso) {
   const [y, m, d] = iso.split("-").map(Number);
@@ -157,7 +160,7 @@ function setMeta(html, { title, description, url, type }) {
 
 function releasePage(template, release, newer, older) {
   const file = pageName(release.version);
-  const url = `${SITE}/${file}`;
+  const url = pageUrl(file);
   const title = `Fishbattery Launcher v${release.version} release notes`;
   const description = `What's new in Fishbattery Launcher v${release.version} (${formatDate(release.date)}): ${summary(release, 120)}`;
   const headEnd = template.indexOf("<!-- Page header -->");
@@ -255,7 +258,7 @@ function atomFeed(releases) {
   const x = escapeHtml;
   const updated = releases.length ? `${releases[0].date}T00:00:00Z` : "2026-01-01T00:00:00Z";
   const entries = releases.map((r) => {
-    const url = `${SITE}/${pageName(r.version)}`;
+    const url = pageUrl(pageName(r.version));
     const content = renderSections(r, 0).replace(/\n/g, "");
     return `  <entry>
     <title>Fishbattery Launcher v${x(r.version)}</title>
@@ -269,8 +272,8 @@ function atomFeed(releases) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Fishbattery Launcher release notes</title>
-  <id>${SITE}/blog.html</id>
-  <link rel="alternate" type="text/html" href="${SITE}/blog.html"/>
+  <id>${pageUrl("blog.html")}</id>
+  <link rel="alternate" type="text/html" href="${pageUrl("blog.html")}"/>
   <link rel="self" type="application/atom+xml" href="${SITE}/blog.xml"/>
   <updated>${updated}</updated>
   <author><name>Fishbattery</name></author>
@@ -283,7 +286,7 @@ function sitemapEntries(releases) {
   return releases
     .map(
       (r) => `  <url>
-    <loc>${SITE}/${pageName(r.version)}</loc>
+    <loc>${pageUrl(pageName(r.version))}</loc>
     <lastmod>${r.date}</lastmod>
   </url>`
     )
@@ -324,7 +327,7 @@ export async function build({ changelog = DEFAULT_CHANGELOG, check = false, root
   sitemap = replaceBetween(sitemap, "<!-- blog:sitemap:start -->", "<!-- blog:sitemap:end -->", sitemapEntries(releases), "sitemap.xml");
   // blog.html's lastmod moves forward to the newest release; it never goes back.
   sitemap = sitemap.replace(
-    /(<loc>https:\/\/fishbattery\.app\/blog\.html<\/loc>\s*<lastmod>)([^<]*)/,
+    /(<loc>https:\/\/fishbattery\.app\/blog<\/loc>\s*<lastmod>)([^<]*)/,
     (_, prefix, current) => prefix + (releases[0].date > current ? releases[0].date : current)
   );
 
