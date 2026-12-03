@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="/assets/branding/Fishbattery_Logo_Full.png" sizes="any">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloud world sync - Fishbattery Docs</title>
+    <meta name="description" content="How Fishbattery cloud world sync works: picking worlds, automatic uploads, downloading on another device, conflicts, version history, and Free vs Premium limits." />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fishbattery" />
+    <meta property="og:title" content="Cloud world sync - Fishbattery Docs" />
+    <meta property="og:description" content="How Fishbattery cloud world sync works: picking worlds, automatic uploads, downloading on another device, conflicts, version history, and Free vs Premium limits." />
+    <meta property="og:url" content="https://fishbattery.app/docs-cloud-sync.html" />
+    <meta property="og:image" content="https://fishbattery.app/assets/launcher%20front%20page%20screenshot.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cloud world sync - Fishbattery Docs" />
+    <meta name="twitter:description" content="How Fishbattery cloud world sync works: picking worlds, automatic uploads, downloading on another device, conflicts, version history, and Free vs Premium limits." />
+    <meta name="twitter:image" content="https://fishbattery.app/assets/launcher%20front%20page%20screenshot.png" />
+    <link rel="canonical" href="https://fishbattery.app/docs-cloud-sync.html" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+
+    <main class="page narrow page-legal">
+      <!-- Global site topbar and auth action mount point -->
+      <header class="topbar card">
+        <div class="top-left">
+          <a class="brand" href="./index.html">Fishbattery</a>
+          <nav class="top-links">
+            <a href="./download.html">Download</a>
+            <a href="./pricing.html">Pricing</a>
+            <a href="./docs.html" class="active">Docs</a>
+            <a href="./blog.html">Blog</a>
+            <a href="./help.html">Help</a>
+            <a href="https://discord.gg/yT5zRsRXsf" target="_blank" rel="noreferrer">Discord</a>
+          </nav>
+        </div>
+        <div id="authActions" class="actions"></div>
+      </header>
+
+      <!-- Page header -->
+      <header class="card">
+        <p class="kicker"><a href="./docs.html">Docs</a></p>
+        <h1>Cloud world sync</h1>
+        <p class="lead">Keep your single-player worlds in step across your computers.</p>
+      </header>
+
+      <section class="card legal-content">
+        <article>
+          <h2>What gets synced</h2>
+          <p>
+            Cloud world sync uploads the single-player worlds you pick to your Fishbattery account, so you can carry on playing them
+            on another computer. You choose which worlds to sync; nothing is uploaded until you pick a world.
+          </p>
+
+          <h2>Plans</h2>
+          <table class="pricing-table">
+            <thead>
+              <tr><th></th><th>Free</th><th>Premium</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Synced worlds</td><td>1</td><td>Up to 10</td></tr>
+              <tr><td>Storage</td><td>4 GB</td><td>40 GB total, up to 10 GB per world</td></tr>
+              <tr><td>Version history</td><td>No</td><td>Last 4 uploads of each world</td></tr>
+            </tbody>
+          </table>
+          <p>See <a href="./pricing.html">Pricing</a> for current prices.</p>
+
+          <h2>Sync a world</h2>
+          <ol>
+            <li>Sign in to your Fishbattery account in the launcher.</li>
+            <li>Open an instance, go to its worlds, and choose <strong>Sync to cloud</strong> on the world you want.</li>
+            <li>The first upload starts straight away. After that, the launcher checks the world every 5 minutes and uploads it when it has changed.</li>
+          </ol>
+
+          <h2>Play on another computer</h2>
+          <p>
+            Sign in with the same Fishbattery account. Synced worlds appear on Home and in the worlds list; download one into an
+            instance with a matching Minecraft version and loader. Close Minecraft first: a world can't be replaced while the game has it open.
+          </p>
+
+          <h2>Conflicts</h2>
+          <p>
+            If a world changed both on this computer and in the cloud since the last sync, the launcher asks which copy to keep.
+            You can make that choice automatic in <strong>Settings &gt; Install &gt; Conflict policy</strong>.
+          </p>
+
+          <h2>Version history (Premium)</h2>
+          <p>
+            Premium keeps the last 4 uploads of each synced world. From a world's version history you can download an older
+            version onto this computer (your current copy is kept as a backup) or restore it to the cloud so your other devices pick it up.
+          </p>
+
+          <h2>Stop syncing</h2>
+          <p>
+            Choose <strong>Remove sync</strong> on a world to delete its cloud copy and free the space for another world. The world on this computer is kept.
+          </p>
+
+          <h2>Troubleshooting</h2>
+          <ul>
+            <li><strong>Sync buttons are disabled:</strong> check you're signed in and online. <strong>Settings &gt; Sync now</strong> forces a check.</li>
+            <li><strong>"Over the limit":</strong> remove synced worlds you no longer need, or upgrade to Premium.</li>
+            <li><strong>World didn't update on another computer:</strong> wait for the next 5-minute check on the computer you played on, or close the launcher there and reopen it.</li>
+          </ul>
+        </article>
+      </section>
+
+      <footer class="card legal-footer">
+        <div class="legal-main">
+          <strong>Fishbattery Launcher</strong>
+      
+          <div class="legal-links">
+            <a href="./download.html">Download</a>
+            <a href="./pricing.html">Pricing</a>
+            <a href="./terms.html">Terms of Service</a>
+            <a href="./privacy.html">Privacy Policy</a>
+            <a href="./legal.html">Legal</a>
+            <a href="https://discord.gg/yT5zRsRXsf" target="_blank" rel="noreferrer">Discord</a>
+            <a href="mailto:support@fishbattery.app">Contact</a>
+          </div>
+        </div>
+      
+        <div class="legal-copy">
+          <span>© Fishbattery • Based in Denmark</span>
+          <span>Not affiliated with Mojang or Microsoft.</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Shared consent/nav -->
+    <script src="./config.js"></script>
+    <script src="./consent.js"></script>
+    <script src="./site-nav.js"></script>
+  </body>
+</html>

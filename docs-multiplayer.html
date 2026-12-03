@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="/assets/branding/Fishbattery_Logo_Full.png" sizes="any">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multiplayer with Playit - Fishbattery Docs</title>
+    <meta name="description" content="Host Minecraft worlds for friends with Fishbattery's built-in Playit tunnels: link your Playit account, create tunnels, and share join addresses without port forwarding." />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fishbattery" />
+    <meta property="og:title" content="Multiplayer with Playit - Fishbattery Docs" />
+    <meta property="og:description" content="Host Minecraft worlds for friends with Fishbattery's built-in Playit tunnels: link your Playit account, create tunnels, and share join addresses without port forwarding." />
+    <meta property="og:url" content="https://fishbattery.app/docs-multiplayer.html" />
+    <meta property="og:image" content="https://fishbattery.app/assets/launcher%20front%20page%20screenshot.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Multiplayer with Playit - Fishbattery Docs" />
+    <meta name="twitter:description" content="Host Minecraft worlds for friends with Fishbattery's built-in Playit tunnels: link your Playit account, create tunnels, and share join addresses without port forwarding." />
+    <meta name="twitter:image" content="https://fishbattery.app/assets/launcher%20front%20page%20screenshot.png" />
+    <link rel="canonical" href="https://fishbattery.app/docs-multiplayer.html" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+
+    <main class="page narrow page-legal">
+      <!-- Global site topbar and auth action mount point -->
+      <header class="topbar card">
+        <div class="top-left">
+          <a class="brand" href="./index.html">Fishbattery</a>
+          <nav class="top-links">
+            <a href="./download.html">Download</a>
+            <a href="./pricing.html">Pricing</a>
+            <a href="./docs.html" class="active">Docs</a>
+            <a href="./blog.html">Blog</a>
+            <a href="./help.html">Help</a>
+            <a href="https://discord.gg/yT5zRsRXsf" target="_blank" rel="noreferrer">Discord</a>
+          </nav>
+        </div>
+        <div id="authActions" class="actions"></div>
+      </header>
+
+      <!-- Page header -->
+      <header class="card">
+        <p class="kicker"><a href="./docs.html">Docs</a></p>
+        <h1>Multiplayer with Playit</h1>
+        <p class="lead">Host a world your friends can join from anywhere, without port forwarding.</p>
+      </header>
+
+      <section class="card legal-content">
+        <article>
+          <h2>What it does</h2>
+          <p>
+            Fishbattery has <a href="https://playit.gg" target="_blank" rel="noreferrer">Playit</a> built in. Playit gives your
+            computer a public address, so friends can join a world you host without port forwarding or changing router settings.
+            The launcher downloads and runs the Playit agent for you; you don't need to install Playit separately.
+          </p>
+
+          <h2>Link your Playit account</h2>
+          <ol>
+            <li>Open the <strong>Multiplayer</strong> tab in the launcher.</li>
+            <li>Sign in to your Fishbattery account first; the launcher links Playit through it.</li>
+            <li>Click <strong>Get setup code</strong>. The Playit setup page opens in your browser; sign in to Playit (or create a free account) and copy the setup code.</li>
+            <li>Paste the code into the launcher and click <strong>Exchange and link</strong>.</li>
+          </ol>
+          <p>Once linked, the Multiplayer tab lists your tunnels and their join addresses.</p>
+
+          <h2>Host a world with Open to LAN</h2>
+          <ol>
+            <li>Launch an instance and open a single-player world.</li>
+            <li>Choose <strong>Open to LAN</strong> in the pause menu.</li>
+            <li>Fishbattery brings that instance's tunnel online and points it at the LAN port Minecraft picked.</li>
+            <li>Copy the join address from the Multiplayer tab and send it to your friends.</li>
+          </ol>
+          <p>
+            Each instance keeps the same tunnel, so the address stays the same between sessions. When you close the world the
+            tunnel is turned off, and it is pointed at the new port the next time you open that instance to LAN.
+          </p>
+
+          <h2>Custom tunnels</h2>
+          <p>
+            You can also create a tunnel for a dedicated server or any other local port from the Multiplayer tab. Enter the
+            local port, give the tunnel a name, and share the address Playit assigns.
+          </p>
+
+          <h2>Troubleshooting</h2>
+          <ul>
+            <li><strong>Friends can't connect:</strong> check the tunnel is shown as online and that the world is still open to LAN.</li>
+            <li><strong>Wrong port:</strong> close the world and open it to LAN again; the tunnel is rebound to the new port.</li>
+            <li><strong>Setup code rejected:</strong> get a fresh code with <strong>Get setup code</strong> and paste it again.</li>
+            <li>Players joining need a Minecraft account that can join your world (online mode is on by default for LAN worlds).</li>
+          </ul>
+          <p>Still stuck? See <a href="./help.html">Help &amp; FAQ</a> or ask in Discord.</p>
+        </article>
+      </section>
+
+      <footer class="card legal-footer">
+        <div class="legal-main">
+          <strong>Fishbattery Launcher</strong>
+      
+          <div class="legal-links">
+            <a href="./download.html">Download</a>
+            <a href="./pricing.html">Pricing</a>
+            <a href="./terms.html">Terms of Service</a>
+            <a href="./privacy.html">Privacy Policy</a>
+            <a href="./legal.html">Legal</a>
+            <a href="https://discord.gg/yT5zRsRXsf" target="_blank" rel="noreferrer">Discord</a>
+            <a href="mailto:support@fishbattery.app">Contact</a>
+          </div>
+        </div>
+      
+        <div class="legal-copy">
+          <span>© Fishbattery • Based in Denmark</span>
+          <span>Not affiliated with Mojang or Microsoft.</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Shared consent/nav -->
+    <script src="./config.js"></script>
+    <script src="./consent.js"></script>
+    <script src="./site-nav.js"></script>
+  </body>
+</html>

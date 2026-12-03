@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fishbattery.app/</loc>
-    <lastmod>2026-02-28</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://fishbattery.app/download.html</loc>
@@ -14,7 +14,23 @@
   </url>
   <url>
     <loc>https://fishbattery.app/docs.html</loc>
-    <lastmod>2026-02-28</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/docs-loaders.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/docs-cloud-sync.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/docs-multiplayer.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/docs-capes.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://fishbattery.app/blog.html</loc>
@@ -22,7 +38,7 @@
   </url>
   <url>
     <loc>https://fishbattery.app/help.html</loc>
-    <lastmod>2026-02-28</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://fishbattery.app/terms.html</loc>
@@ -38,10 +54,6 @@
   </url>
   <url>
     <loc>https://fishbattery.app/advertise.html</loc>
-    <lastmod>2026-03-02</lastmod>
-  </url>
-  <url>
-    <loc>https://fishbattery.app/ad-dashboard.html</loc>
     <lastmod>2026-03-02</lastmod>
   </url>
 </urlset>
