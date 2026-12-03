@@ -3012,3 +3012,119 @@ input[type="file"]::-webkit-file-upload-button:hover {
 .profile-cape h3 {
   margin: 0 0 0.35rem;
 }
+
+/* Usage stats page (stats.html) */
+.stats-chart-card {
+  position: relative;
+}
+.stats-chart {
+  width: 100%;
+}
+.stats-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stats-grid {
+  stroke: rgba(158, 194, 221, 0.12);
+  stroke-width: 1;
+}
+.stats-baseline {
+  stroke: rgba(158, 194, 221, 0.4);
+  stroke-width: 1;
+}
+.stats-axis {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.stats-bar-mark {
+  fill: var(--accent);
+}
+.stats-hit {
+  fill: transparent;
+  cursor: default;
+}
+.stats-hit:hover {
+  fill: rgba(111, 211, 255, 0.08);
+}
+.stats-tooltip {
+  position: absolute;
+  top: 52px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-1);
+  color: var(--text);
+  font-size: 13px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.stats-tooltip[hidden] {
+  display: none;
+}
+.stats-table-toggle {
+  margin-top: 12px;
+}
+.stats-table-toggle summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.stats-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.stats-list h2 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.stats-table th {
+  color: var(--muted);
+  font-weight: 500;
+  text-align: right;
+  padding: 4px 6px;
+}
+.stats-table th:first-child {
+  text-align: left;
+}
+.stats-table td {
+  padding: 5px 6px;
+  border-top: 1px solid rgba(89, 168, 219, 0.12);
+}
+.stats-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.stats-key {
+  position: relative;
+  max-width: 0;
+  width: 100%;
+}
+.stats-bar {
+  position: absolute;
+  inset: 3px auto 3px 0;
+  border-radius: 0 4px 4px 0;
+  background: rgba(58, 163, 232, 0.18);
+}
+.stats-key-text {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stats-controls {
+  align-items: end;
+}
+.stats-controls .actions .btn {
+  min-width: 96px;
+  border-radius: 999px;
+}

@@ -46,7 +46,7 @@
       <header class="card">
         <p class="kicker">Legal</p>
         <h1>Privacy Policy</h1>
-        <p class="lead">Last updated: February 20, 2026</p>
+        <p class="lead">Last updated: December 3, 2026</p>
       </header>
 
       <!-- Main privacy policy content -->
@@ -169,10 +169,36 @@
           </p>
         </article>
 
+        <article id="usage-statistics">
+          <h2>Usage statistics</h2>
+          <p>
+            To see which pages and features are used, the website and the launcher send anonymous usage statistics
+            to our own server. We don't use Google Analytics or any other third-party analytics service.
+          </p>
+          <p>
+            What is sent: the page or event (for example "pageview" or "instance launched"), the site that linked you to us,
+            campaign tags in the link (utm_source and similar), and coarse details: device type, browser and operating
+            system family, and for the launcher its version and the mod loader used. Your country may be derived from
+            your IP address by our network provider.
+          </p>
+          <p>
+            What is not: no cookies, no local storage and no device or install ID. To count unique visitors, our server
+            combines your IP address and browser user agent with a random value that changes every day and is then deleted,
+            and stores only the resulting hash. Your IP address and user agent are not stored, and the hash can't be linked
+            to you or across days. Statistics are not tied to your account.
+          </p>
+          <p>
+            We rely on our legitimate interest in understanding and improving the service. Raw events are deleted after
+            about 13 months. You can turn statistics off in the launcher under Settings &rarr; Privacy
+            ("Share anonymous usage statistics"). Website statistics are not collected on preview deployments.
+          </p>
+        </article>
+
         <article id="cookies-and-tracking">
           <h2>Cookies and tracking</h2>
           <p>
             We use local storage for authentication, consent preferences, and core functionality.
+            Usage statistics (see above) use no cookies or local storage.
             Third-party advertising scripts are only loaded after explicit consent.
             You can reject ad cookies and still use core website features.
           </p>
@@ -243,6 +269,7 @@
     </main>
     <!-- Shared consent/nav -->
     <script src="./config.js"></script>
+    <script src="./analytics.js" defer></script>
     <script src="./consent.js"></script>
     <script src="./site-nav.js"></script>
   </body>
