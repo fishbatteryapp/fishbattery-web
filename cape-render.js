@@ -109,6 +109,7 @@
     if (t === "founder") return "Founder";
     if (t === "premium") return "Premium";
     if (t === "referral") return "Referral";
+    if (t === "beta") return "Beta";
     return "Free";
   }
 

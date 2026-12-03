@@ -3001,6 +3001,11 @@ input[type="file"]::-webkit-file-upload-button:hover {
   color: #c9f7d8;
 }
 
+.cape-tier-beta {
+  border-color: rgba(200, 160, 255, 0.6);
+  color: #e6d6ff;
+}
+
 .cape-tier-premium,
 .cape-tier-founder {
   border-color: rgba(255, 210, 120, 0.6);

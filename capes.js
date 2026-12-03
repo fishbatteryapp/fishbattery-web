@@ -58,9 +58,9 @@
         setStatus("No capes are available right now. Check back soon.");
         return;
       }
-      // Free capes first, then Premium, then the ones earned by inviting friends; the catalog's
-      // own order within each group.
-      var order = { free: 0, premium: 1, referral: 2 };
+      // Free capes first, then Premium, then the earned ones (inviting friends, beta testing);
+      // the catalog's own order within each group.
+      var order = { free: 0, premium: 1, referral: 2, beta: 3 };
       items
         .map(function (item, index) {
           return { item: item, index: index };
