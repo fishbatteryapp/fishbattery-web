@@ -13,34 +13,64 @@
     <meta property="og:title" content="Fishbattery Launcher - Fast Modded Minecraft Launcher" />
     <meta property="og:description" content="Play modded Minecraft in seconds with cloud sync, performance presets, and full customization." />
     <meta property="og:url" content="https://fishbattery.app/" />
-    <meta property="og:image" content="https://fishbattery.app/assets/launcher%20front%20page%20screenshot.png" />
+    <meta property="og:image" content="https://fishbattery.app/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fishbattery Launcher home screen" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Fishbattery Launcher - Fast Modded Minecraft Launcher" />
     <meta name="twitter:description" content="Play modded Minecraft in seconds with cloud sync, performance presets, and full customization." />
-    <meta name="twitter:image" content="https://fishbattery.app/assets/launcher%20front%20page%20screenshot.png" />
+    <meta name="twitter:image" content="https://fishbattery.app/assets/og-image.jpg" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="canonical" href="https://fishbattery.app/" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Fishbattery Launcher",
-        "applicationCategory": "GameApplication",
-        "operatingSystem": "Windows, macOS, Linux",
-        "url": "https://fishbattery.app/",
-        "downloadUrl": "https://fishbattery.app/download",
-        "description": "A fast, clean Minecraft launcher with mod support, cloud sync, and full customization.",
-        "softwareRequirements": "Minecraft: Java Edition",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "EUR"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Fishbattery",
-          "url": "https://fishbattery.app/"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://fishbattery.app/#organization",
+            "name": "Fishbattery",
+            "url": "https://fishbattery.app/",
+            "logo": "https://fishbattery.app/assets/branding/Fishbattery_Logo_Full.png",
+            "email": "support@fishbattery.app",
+            "sameAs": [
+              "https://discord.gg/yT5zRsRXsf",
+              "https://github.com/fishbatteryapp"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://fishbattery.app/#website",
+            "name": "Fishbattery",
+            "url": "https://fishbattery.app/",
+            "publisher": {
+              "@id": "https://fishbattery.app/#organization"
+            },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://fishbattery.app/#app",
+            "name": "Fishbattery Launcher",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Windows, macOS, Linux",
+            "url": "https://fishbattery.app/",
+            "downloadUrl": "https://fishbattery.app/download",
+            "description": "A fast, clean Minecraft launcher with mod support, cloud sync, and full customization.",
+            "softwareRequirements": "Minecraft: Java Edition",
+            "screenshot": "https://fishbattery.app/assets/launcher-home.webp",
+            "image": "https://fishbattery.app/assets/og-image.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            "publisher": {
+              "@id": "https://fishbattery.app/#organization"
+            }
+          }
+        ]
       }
     </script>
   </head>
@@ -54,6 +84,9 @@
           <nav class="top-links">
             <a href="./download.html">Download</a>
             <a href="./pricing.html">Pricing</a>
+            <a href="./docs.html">Docs</a>
+            <a href="./blog.html">Blog</a>
+            <a href="./help.html">Help</a>
             <a href="https://discord.gg/yT5zRsRXsf" target="_blank" rel="noreferrer">Discord</a>
           </nav>
         </div>
@@ -90,10 +123,10 @@
           <figure class="hero-shot">
             <img
               class="preview-clickable"
-              src="./assets/launcher front page screenshot.png"
+              src="./assets/launcher-home.webp"
               alt="Fishbattery launcher home screen"
               loading="eager"
-            />
+              fetchpriority="high" width="1600" height="900" />
           </figure>
         </div>
       </header>
@@ -137,10 +170,9 @@
         <div class="panel-visual">
           <img
             class="preview-clickable"
-            src="./assets/Launcher syncing preview.png"
+            src="./assets/launcher-sync.webp"
             alt="Fishbattery sync and instance setup preview"
-            loading="lazy"
-          />
+            loading="lazy" width="538" height="239" />
         </div>
       </section>
 
@@ -163,10 +195,9 @@
         <div class="panel-visual">
           <img
             class="preview-clickable"
-            src="./assets/Launcher theme settings preview2.png"
+            src="./assets/launcher-themes.webp"
             alt="Fishbattery launcher theme customization screen"
-            loading="lazy"
-          />
+            loading="lazy" width="1600" height="900" />
         </div>
       </section>
 
