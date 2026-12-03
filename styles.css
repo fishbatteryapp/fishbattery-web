@@ -2996,6 +2996,11 @@ input[type="file"]::-webkit-file-upload-button:hover {
   color: #d8f3ff;
 }
 
+.cape-tier-referral {
+  border-color: rgba(140, 230, 170, 0.55);
+  color: #c9f7d8;
+}
+
 .cape-tier-premium,
 .cape-tier-founder {
   border-color: rgba(255, 210, 120, 0.6);
@@ -3127,4 +3132,84 @@ input[type="file"]::-webkit-file-upload-button:hover {
 .stats-controls .actions .btn {
   min-width: 96px;
   border-radius: 999px;
+}
+
+/* Invite banner (site-nav.js) and the account page's Invite friends card. */
+.invite-banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-right: 3.5rem;
+  text-align: left;
+  border-color: rgba(140, 230, 170, 0.45);
+}
+
+.invite-banner p {
+  text-align: left;
+  margin: 0;
+  flex: 1 1 22rem;
+}
+
+.invite-banner .actions {
+  margin: 0;
+}
+
+.invite-banner-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  min-width: 2.25rem;
+  padding-inline: 0;
+  font-size: 1.1rem;
+}
+
+.referral-tiers {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.invite-link-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.invite-link-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.invite-link-row .btn {
+  flex: 0 0 auto;
+}
+
+.referral-tier[data-unlocked="true"] {
+  border-color: rgba(140, 230, 170, 0.55);
+}
+
+.referral-tier[data-unlocked="false"] .cape-visual {
+  opacity: 0.55;
+}
+
+.referral-tier-need {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.referral-cape-soon {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.referral-rules summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.referral-rules ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
 }

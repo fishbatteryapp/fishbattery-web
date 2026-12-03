@@ -166,6 +166,41 @@
         <p id="privacyStatusText" class="hint">You can also contact support@fishbattery.app for privacy requests.</p>
       </section>
 
+      <section id="referralSection" class="card stack">
+        <h2>Invite friends</h2>
+        <p class="hint">
+          Share your invite link. A friend counts once they create an account and launch Minecraft once with
+          Fishbattery Launcher. Invite 1, 5 and 10 friends to unlock three referral capes, and get the Premium
+          Referral Cape when a friend you invited gets Premium.
+        </p>
+        <div class="field">
+          <span>Your invite link</span>
+          <div class="invite-link-row">
+            <input id="referralLink" type="text" readonly value="Loading..." aria-label="Your invite link" />
+            <button id="referralCopyBtn" class="btn btn-primary" type="button" disabled>Copy link</button>
+          </div>
+        </div>
+        <p id="referralProgress" class="hint"></p>
+        <div id="referralTiers" class="cape-grid referral-tiers"></div>
+        <div id="referralClaim" class="field hidden">
+          <span>Were you invited? Enter your friend's invite code</span>
+          <div class="invite-link-row">
+            <input id="referralClaimCode" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="ABCD2345" />
+            <button id="referralClaimBtn" class="btn" type="button">Use code</button>
+          </div>
+        </div>
+        <p id="referralStatusText" class="hint" role="status"></p>
+        <details class="referral-rules">
+          <summary>Rules</summary>
+          <ul>
+            <li>One account per email address. Capital letters, dots in Gmail addresses and +tags don't make a new address.</li>
+            <li>A friend counts once they launch Minecraft with Fishbattery Launcher while signed in. Each Minecraft account counts once, and your own Minecraft accounts never count.</li>
+            <li>An invite code can only be used within 7 days of creating an account, and only once.</li>
+            <li>Capes you unlock are yours to keep. Wear them from <strong>Skin &amp; Capes</strong> in the launcher.</li>
+          </ul>
+        </details>
+      </section>
+
       <section class="card stack">
         <h2>Discord</h2>
         <p id="discordSummary" class="hint">Checking Discord link status...</p>
@@ -228,7 +263,8 @@
     <script src="./config.js"></script>
     <script src="./analytics.js" defer></script>
     <script src="./consent.js?v=discord-link-1"></script>
-    <script src="./site-nav.js?v=discord-link-1"></script>
-    <script src="./account.js?v=discord-link-1"></script>
+    <script src="./site-nav.js?v=referrals-1"></script>
+    <script src="./cape-render.js"></script>
+    <script src="./account.js?v=referrals-1"></script>
   </body>
 </html>
