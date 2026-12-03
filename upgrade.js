@@ -14,6 +14,16 @@
     return window.FishbatteryConfig.getApiBases();
   }
 
+  // ?plan=monthly|yearly comes from the pricing page: start that checkout once signed in.
+  const query = new URLSearchParams(window.location.search);
+  const requestedPlan = ["monthly", "yearly"].includes(query.get("plan") || "") ? query.get("plan") : "";
+  const checkoutResult = query.get("checkout") || "";
+
+  function goToLogin() {
+    const next = requestedPlan ? `upgrade.html?plan=${requestedPlan}` : "upgrade.html";
+    window.location.href = `./login.html?next=${encodeURIComponent(next)}`;
+  }
+
   function write(value) {
     // Status helper for user feedback.
     statusText.textContent = String(value || "");
@@ -108,7 +118,7 @@
     // Validates token and hydrates account summary.
     const token = getToken();
     if (!token) {
-      window.location.href = "./login.html";
+      goToLogin();
       return;
     }
     write("Checking your account...");
@@ -132,7 +142,7 @@
     // Fetches current subscription tier to display plan status.
     const token = getToken();
     if (!token) {
-      window.location.href = "./login.html";
+      goToLogin();
       return;
     }
     write("Checking your current plan...");
@@ -149,7 +159,7 @@
     // Starts server-created checkout session and redirects to Stripe URL.
     const token = getToken();
     if (!token) {
-      window.location.href = "./login.html";
+      goToLogin();
       return;
     }
     write("Opening secure checkout...");
@@ -175,7 +185,7 @@
   async function openPortal() {
     const token = getToken();
     if (!token) {
-      window.location.href = "./login.html";
+      goToLogin();
       return;
     }
     write("Opening billing settings...");
@@ -282,7 +292,7 @@
   });
 
   if (!token) {
-    window.location.href = "./login.html";
+    goToLogin();
     return;
   }
 
@@ -303,11 +313,23 @@
     write(`Affiliate referral ${referralCode} will be attached automatically at checkout.`);
   }
 
-  checkSession().catch((error) => {
-    sessionSummary.textContent = "Session invalid. Please sign in again.";
-    write("Your session expired. Please sign in again.");
-    localStorage.removeItem("fishbattery.token");
-    localStorage.removeItem("fishbattery.account");
-  });
+  checkSession()
+    .then(() => {
+      if (checkoutResult === "success") {
+        write("Thanks for supporting Fishbattery! Premium can take a minute to show up; use Refresh plan if needed.");
+      } else if (checkoutResult === "cancel") {
+        write("Checkout was cancelled. Nothing was charged.");
+      } else if (requestedPlan) {
+        // Drop ?plan so going back to this page doesn't open checkout again.
+        window.history.replaceState(null, "", window.location.pathname);
+        document.getElementById(requestedPlan === "yearly" ? "upgradeYearly" : "upgradeMonthly").click();
+      }
+    })
+    .catch((error) => {
+      sessionSummary.textContent = "Session invalid. Please sign in again.";
+      write("Your session expired. Please sign in again.");
+      localStorage.removeItem("fishbattery.token");
+      localStorage.removeItem("fishbattery.account");
+    });
 })();
 

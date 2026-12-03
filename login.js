@@ -24,6 +24,36 @@
   const googleAuthBtn = document.getElementById("googleAuth");
 
 
+  // Where to go after signing in. Pages can send people here with ?next=<page> (e.g. the
+  // pricing page sends ?next=upgrade.html?plan=yearly). Only a few same-site pages are
+  // allowed, so the parameter can't be used to redirect anywhere else. It is kept in
+  // sessionStorage so it survives the Google sign-in round trip.
+  const NEXT_STORAGE_KEY = "fishbattery.loginNext";
+  const ALLOWED_NEXT = /^(?:upgrade\.html(?:\?plan=(?:monthly|yearly))?|account\.html|affiliate\.html)$/;
+
+  function rememberNextFromQuery() {
+    const next = String(new URLSearchParams(window.location.search).get("next") || "").trim().replace(/^\.\//, "");
+    if (!ALLOWED_NEXT.test(next)) return;
+    try {
+      sessionStorage.setItem(NEXT_STORAGE_KEY, next);
+    } catch {
+      // storage unavailable: fall back to the account page
+    }
+  }
+
+  function postLoginDestination() {
+    let next = "";
+    try {
+      next = String(sessionStorage.getItem(NEXT_STORAGE_KEY) || "");
+      sessionStorage.removeItem(NEXT_STORAGE_KEY);
+    } catch {
+      next = "";
+    }
+    return ALLOWED_NEXT.test(next) ? `./${next}` : "./account.html";
+  }
+
+  rememberNextFromQuery();
+
   let mode = "login";
   let pendingTwoFactorChallenge = "";
   const GOOGLE_REDIRECT_STORAGE_KEY = "fishbattery.googleRedirectUri";
@@ -138,7 +168,7 @@
       });
       if (data?.accessToken) setAuthToken(data.accessToken);
       if (data?.account) localStorage.setItem("fishbattery.account", JSON.stringify(data.account));
-      window.location.href = "./account.html";
+      window.location.href = postLoginDestination();
     } catch (error) {
       if (isAuthInvalidError(error)) clearSession();
     }
@@ -273,7 +303,7 @@
     if (!data?.accessToken) throw new Error("Google sign-in did not return a session token");
     setAuthToken(data.accessToken);
     if (data.account) localStorage.setItem("fishbattery.account", JSON.stringify(data.account));
-    window.location.href = "./account.html";
+    window.location.href = postLoginDestination();
   }
 
   // Map low-level/server errors to clearer user-facing messages.
@@ -369,7 +399,7 @@
       setAuthToken(data.accessToken);
       if (data.account) localStorage.setItem("fishbattery.account", JSON.stringify(data.account));
       write("Success. Redirecting...");
-      window.location.href = "./account.html";
+      window.location.href = postLoginDestination();
     } catch (error) {
       write(userErrorMessage(error));
     }

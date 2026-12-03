@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="/assets/branding/Fishbattery_Logo_Full.png" sizes="any">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing - Fishbattery</title>
+    <meta name="description" content="Fishbattery Launcher is free. Premium adds more cloud world sync, world version history, an ad-free launcher, Premium themes and capes." />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fishbattery" />
+    <meta property="og:title" content="Fishbattery Pricing: Free and Premium" />
+    <meta property="og:description" content="The launcher is free. Premium adds 10 cloud synced worlds, world version history, no ads, Premium themes and capes." />
+    <meta property="og:url" content="https://fishbattery.app/pricing.html" />
+    <meta property="og:image" content="https://fishbattery.app/assets/launcher%20front%20page%20screenshot.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fishbattery Pricing: Free and Premium" />
+    <meta name="twitter:description" content="The launcher is free. Premium adds 10 cloud synced worlds, world version history, no ads, Premium themes and capes." />
+    <meta name="twitter:image" content="https://fishbattery.app/assets/launcher%20front%20page%20screenshot.png" />
+    <link rel="canonical" href="https://fishbattery.app/pricing.html" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+
+    <main class="page narrow">
+      <!-- Global site topbar and auth action mount point -->
+      <header class="topbar card">
+        <div class="top-left">
+          <a class="brand" href="./index.html">Fishbattery</a>
+          <nav class="top-links">
+            <a href="./download.html">Download</a>
+            <a href="./pricing.html" class="active">Pricing</a>
+            <a href="./docs.html">Docs</a>
+            <a href="./help.html">Help</a>
+            <a href="https://discord.gg/yT5zRsRXsf" target="_blank" rel="noreferrer">Discord</a>
+          </nav>
+        </div>
+        <div id="authActions" class="actions"></div>
+      </header>
+
+      <header class="card">
+        <p class="kicker">Pricing</p>
+        <h1>The launcher is free. Premium is extra.</h1>
+        <p class="lead">
+          Everything you need to install, mod and play Minecraft is free, with no time limits.
+          Premium adds more cloud world sync, world version history, an ad-free launcher, and extra themes and capes.
+        </p>
+      </header>
+
+      <!-- Plan cards. Prices are filled in by pricing.js from the API (Stripe). -->
+      <section class="pricing-plans" aria-label="Plans">
+        <article class="card pricing-plan">
+          <h2>Free</h2>
+          <p class="pricing-amount"><span id="freePrice" class="pricing-price">Free</span></p>
+          <p class="hint">Free forever.</p>
+          <ul class="clean-list pricing-list">
+            <li>All launcher features: instances, mod loaders, modpacks, presets</li>
+            <li>Mods, resource packs and shaders from Modrinth and CurseForge</li>
+            <li data-plan-field="free-worlds">Cloud sync for 1 world (up to 4 GB)</li>
+            <li>Fishbattery capes, visible to other Fishbattery players</li>
+            <li>10 launcher themes</li>
+          </ul>
+          <a class="btn" href="./download.html">Download free</a>
+        </article>
+
+        <article class="card pricing-plan pricing-plan-premium">
+          <h2>Premium</h2>
+          <div class="pricing-toggle" role="group" aria-label="Billing period">
+            <button type="button" class="btn btn-small is-active" data-period="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" class="btn btn-small" data-period="yearly" aria-pressed="false">Yearly</button>
+          </div>
+          <p class="pricing-amount">
+            <span id="premiumPrice" class="pricing-price">&nbsp;</span>
+            <span id="premiumPeriod" class="pricing-period"></span>
+          </p>
+          <p id="premiumNote" class="hint">Loading prices...</p>
+          <ul class="clean-list pricing-list">
+            <li>Everything in Free</li>
+            <li data-plan-field="premium-worlds">Cloud sync for up to 10 worlds, 40 GB in total</li>
+            <li data-plan-field="premium-versions">The last 4 versions of each synced world, so a bad sync can be undone</li>
+            <li>No sponsored content in the launcher</li>
+            <li>13 Premium themes</li>
+            <li>Premium capes, plus one custom cape upload per Minecraft account</li>
+            <li>Premium role on the Fishbattery Discord (when linked)</li>
+          </ul>
+          <a id="premiumCta" class="btn btn-primary" href="./upgrade.html?plan=monthly">Get Premium</a>
+        </article>
+      </section>
+
+      <!-- Feature comparison -->
+      <section class="card">
+        <h2>Compare plans</h2>
+        <div class="pricing-table-wrap">
+          <table class="pricing-table">
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Premium</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Launcher, instances, mod loaders, modpacks</th><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Modrinth and CurseForge content</th><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Performance presets</th><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Cloud synced worlds</th><td data-plan-field="free-world-count">1</td><td data-plan-field="premium-world-count">10</td></tr>
+              <tr><th scope="row">World sync storage</th><td data-plan-field="free-storage">4 GB</td><td data-plan-field="premium-storage">40 GB total, 10 GB per world</td></tr>
+              <tr><th scope="row">World version history</th><td data-plan-field="free-history">No</td><td data-plan-field="premium-history">Last 4 versions</td></tr>
+              <tr><th scope="row">Sponsored content in the launcher</th><td>Shown</td><td>None</td></tr>
+              <tr><th scope="row">Themes</th><td>10</td><td>23 (13 Premium)</td></tr>
+              <tr><th scope="row">Capes</th><td>Free capes</td><td>Free and Premium capes, plus a custom cape</td></tr>
+              <tr><th scope="row">Discord Premium role</th><td>No</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="card pricing-faq">
+        <h2>Questions</h2>
+        <details>
+          <summary>Do I need Premium to play?</summary>
+          <p>No. The launcher, mods, modpacks and presets are free with no time limit. Premium only adds the extras listed above.</p>
+        </details>
+        <details>
+          <summary>How do I pay?</summary>
+          <p>Checkout and billing are handled by Stripe. Taxes are calculated at checkout for your country, and you can enter a VAT/tax ID.</p>
+        </details>
+        <details>
+          <summary>Can I cancel?</summary>
+          <p>Yes, any time, from <a href="./upgrade.html">Manage billing</a>. Premium stays active until the end of the period you paid for. See the <a href="./terms.html">Terms</a> for refunds.</p>
+        </details>
+        <details>
+          <summary>What happens to my synced worlds if I cancel?</summary>
+          <p>Nothing is deleted on your computer. Cloud sync goes back to the Free limit, so you'll need to remove extra synced worlds before uploading again.</p>
+        </details>
+        <details>
+          <summary>Does Premium make the game run faster?</summary>
+          <p>No. Performance presets and every optimization are in the free launcher. Premium is about cloud storage, looks and supporting development.</p>
+        </details>
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>Only for cloud sync, capes and Premium. You can <a href="./login.html">create a free account</a> with email or Google.</p>
+        </details>
+      </section>
+
+      <footer class="card legal-footer">
+        <div class="legal-main">
+          <strong>Fishbattery Launcher</strong>
+
+          <div class="legal-links">
+            <a href="./download.html">Download</a>
+            <a href="./terms.html">Terms of Service</a>
+            <a href="./privacy.html">Privacy Policy</a>
+            <a href="./legal.html">Legal</a>
+            <a href="https://discord.gg/yT5zRsRXsf" target="_blank" rel="noreferrer">Discord</a>
+            <a href="mailto:support@fishbattery.app">Contact</a>
+          </div>
+        </div>
+
+        <div class="legal-copy">
+          <span>© Fishbattery • Based in Denmark</span>
+          <span>Not affiliated with Mojang or Microsoft.</span>
+        </div>
+      </footer>
+    </main>
+
+    <script src="./config.js"></script>
+    <script src="./consent.js"></script>
+    <script src="./site-nav.js"></script>
+    <script src="./pricing.js"></script>
+  </body>
+</html>
