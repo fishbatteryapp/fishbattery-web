@@ -381,6 +381,123 @@
     setSponsoredVisibility(!isAdsFreeAccount(account));
   }
 
+  // Invite links (https://fishbattery.app/?invite=CODE, see "Invite friends" on the account
+  // page). The code is kept for 7 days and used once the visitor is signed in. It is removed
+  // from the address bar so it isn't passed on when the page is shared.
+  const INVITE_KEY = "fishbattery.invite";
+  const INVITE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+  const INVITE_CODE_PATTERN = /^[A-Z0-9]{6,16}$/;
+
+  function readStoredInvite() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(INVITE_KEY) || "null");
+      const code = String(saved?.code || "");
+      if (INVITE_CODE_PATTERN.test(code) && Date.now() - Number(saved?.savedAt || 0) < INVITE_MAX_AGE_MS) return code;
+      localStorage.removeItem(INVITE_KEY);
+    } catch {
+      // storage unavailable
+    }
+    return "";
+  }
+
+  function forgetStoredInvite() {
+    try {
+      localStorage.removeItem(INVITE_KEY);
+    } catch {
+      // storage unavailable
+    }
+  }
+
+  function captureInviteFromQuery() {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has("invite")) return;
+    const code = String(params.get("invite") || "").trim().toUpperCase();
+    params.delete("invite");
+    const rest = params.toString();
+    try {
+      history.replaceState(history.state, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
+    } catch {
+      // keep the URL as it is
+    }
+    if (!INVITE_CODE_PATTERN.test(code)) return;
+    try {
+      localStorage.setItem(INVITE_KEY, JSON.stringify({ code, savedAt: Date.now() }));
+    } catch {
+      // storage unavailable: the invite only works if they sign up in this visit's tab
+    }
+  }
+
+  // Uses the stored invite for the signed-in account. Resolves to the API's answer
+  // ({ ok, reason, message }) or null when there was nothing to claim or it should be retried.
+  async function claimStoredInvite(token) {
+    const code = readStoredInvite();
+    if (!code || !token) return null;
+    for (const base of getApiBases()) {
+      try {
+        const res = await fetch(`${base}/v1/referrals/claim`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ code })
+        });
+        // Signed out or a server problem: keep the code and try again on the next page.
+        if (res.status === 401 || res.status >= 500) return null;
+        forgetStoredInvite();
+        const data = await res.json().catch(() => null);
+        return { ok: res.ok, reason: data?.reason || "", message: data?.message || "" };
+      } catch {
+        // network error: try the next API base
+      }
+    }
+    return null;
+  }
+
+  function showInviteBanner() {
+    if (!readStoredInvite() || document.getElementById("inviteBanner")) return;
+    try {
+      if (sessionStorage.getItem("fishbattery.inviteBannerClosed") === "1") return;
+    } catch {
+      // storage unavailable
+    }
+    const main = document.querySelector("main");
+    if (!main) return;
+    const banner = document.createElement("section");
+    banner.id = "inviteBanner";
+    banner.className = "card invite-banner";
+    banner.setAttribute("aria-label", "Invitation");
+    banner.innerHTML = `
+      <p><strong>A friend invited you to Fishbattery.</strong> Create a free account and launch Minecraft once with Fishbattery Launcher, and your friend earns a cape.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./login.html?mode=register">Create account</a>
+        <a class="btn" href="./download.html">Download</a>
+        <button class="btn invite-banner-close" type="button" aria-label="Hide this message">×</button>
+      </div>
+    `;
+    banner.querySelector(".invite-banner-close").addEventListener("click", () => {
+      banner.remove();
+      try {
+        sessionStorage.setItem("fishbattery.inviteBannerClosed", "1");
+      } catch {
+        // storage unavailable
+      }
+    });
+    const topbar = main.querySelector(".topbar");
+    if (topbar) topbar.after(banner);
+    else main.prepend(banner);
+  }
+
+  function hideInviteBanner() {
+    document.getElementById("inviteBanner")?.remove();
+  }
+
+  // Pages that show referral info (the account page) wait for this before loading it.
+  let resolveInviteClaim = () => {};
+  const inviteClaim = new Promise((resolve) => {
+    resolveInviteClaim = resolve;
+  });
+  window.FishbatteryInvite = Object.freeze({ claimed: inviteClaim });
+
+  captureInviteFromQuery();
+
   void trackAffiliateReferralFromQuery();
 
   // Bootstrap:
@@ -388,6 +505,8 @@
   const token = (localStorage.getItem("fishbattery.token") || "").trim();
   if (!token) {
     renderLoggedOut();
+    showInviteBanner();
+    resolveInviteClaim(null);
     return;
   }
   // While validating token, keep UI responsive and show temporary restoring state.
@@ -397,13 +516,18 @@
   tryRestoreAccountFromToken(token).then((result) => {
     if (result.status === "ok" && result.account) {
       renderLoggedIn(result.account);
+      hideInviteBanner();
+      claimStoredInvite((localStorage.getItem("fishbattery.token") || "").trim() || token)
+        .then(resolveInviteClaim, () => resolveInviteClaim(null));
       void maybePromptAffiliateTerms((localStorage.getItem("fishbattery.token") || "").trim() || token);
       return;
     }
 
+    resolveInviteClaim(null);
     if (result.status === "invalid") {
       clearSession();
       renderLoggedOut();
+      showInviteBanner();
       return;
     }
 

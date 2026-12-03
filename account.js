@@ -344,6 +344,151 @@
     });
   }
 
+  // Invite friends (referral capes).
+  const referralLinkInput = document.getElementById("referralLink");
+  const referralCopyBtn = document.getElementById("referralCopyBtn");
+  const referralProgress = document.getElementById("referralProgress");
+  const referralTiers = document.getElementById("referralTiers");
+  const referralClaim = document.getElementById("referralClaim");
+  const referralClaimCode = document.getElementById("referralClaimCode");
+  const referralClaimBtn = document.getElementById("referralClaimBtn");
+  const referralStatusText = document.getElementById("referralStatusText");
+
+  function setReferralStatus(message) {
+    if (referralStatusText) referralStatusText.textContent = String(message || "");
+  }
+
+  function plural(n, one, many) {
+    return `${n} ${n === 1 ? one : many}`;
+  }
+
+  function referralTierCard(tier, data) {
+    const article = document.createElement("article");
+    article.className = "cape-card referral-tier";
+    article.dataset.unlocked = tier.unlocked ? "true" : "false";
+    let visual;
+    if (tier.available && window.FishbatteryCapes) {
+      visual = window.FishbatteryCapes.capeVisual(tier, tier.name);
+    } else {
+      visual = document.createElement("div");
+      visual.className = "cape-visual referral-cape-soon";
+      visual.textContent = "Coming soon";
+    }
+    const name = document.createElement("h3");
+    name.className = "cape-card-name";
+    name.textContent = String(tier.name || tier.capeId);
+    const need = document.createElement("p");
+    need.className = "hint referral-tier-need";
+    const badge = document.createElement("span");
+    badge.className = "cape-tier cape-tier-referral";
+    if (tier.kind === "premium") {
+      need.textContent = "A friend you invited gets Premium";
+      badge.textContent = tier.unlocked ? "Unlocked" : "Locked";
+    } else {
+      need.textContent = plural(Number(tier.required || 0), "friend", "friends");
+      badge.textContent = tier.unlocked ? "Unlocked" : `${Math.min(Number(data.qualified || 0), Number(tier.required || 0))} / ${tier.required}`;
+    }
+    article.append(visual, name, need, badge);
+    return article;
+  }
+
+  function renderReferrals(data) {
+    if (referralLinkInput) referralLinkInput.value = String(data?.link || "");
+    if (referralCopyBtn) referralCopyBtn.disabled = !data?.link;
+    const qualified = Number(data?.qualified || 0);
+    const pending = Number(data?.pending || 0);
+    if (referralProgress) {
+      let text = `${plural(qualified, "friend", "friends")} joined`;
+      if (pending) text += `, ${plural(pending, "more has", "more have")} signed up but not launched the game yet`;
+      referralProgress.textContent = `${text}.`;
+    }
+    if (referralTiers) {
+      referralTiers.textContent = "";
+      for (const tier of Array.isArray(data?.tiers) ? data.tiers : []) {
+        referralTiers.appendChild(referralTierCard(tier, data));
+      }
+    }
+    if (referralClaim) referralClaim.classList.toggle("hidden", !data?.canClaim);
+  }
+
+  async function refreshReferrals() {
+    try {
+      const data = await request("/v1/referrals/me", {
+        headers: { Authorization: `Bearer ${authToken}` }
+      });
+      renderReferrals(data);
+      return data;
+    } catch {
+      if (referralLinkInput) referralLinkInput.value = "";
+      if (referralProgress) referralProgress.textContent = "Could not load your invite link right now.";
+      return null;
+    }
+  }
+
+  async function loadReferrals() {
+    // site-nav.js uses an invite link this browser followed before signing up; wait for it so
+    // the card shows the result.
+    let claim = null;
+    try {
+      claim = await (window.FishbatteryInvite?.claimed || Promise.resolve(null));
+    } catch {
+      claim = null;
+    }
+    const data = await refreshReferrals();
+    if (claim?.ok) {
+      setReferralStatus("Your friend's invite was added. Launch Minecraft once with Fishbattery Launcher to give them credit.");
+    } else if (claim && claim.reason && !(claim.reason === "already_referred" && data?.invitedBy)) {
+      setReferralStatus(`Your invite link couldn't be used: ${claim.message || "please try again."}`);
+    } else if (data?.invitedBy?.status === "pending") {
+      setReferralStatus("You were invited by a friend. Launch Minecraft once with Fishbattery Launcher to give them credit.");
+    }
+  }
+
+  if (referralCopyBtn) {
+    referralCopyBtn.addEventListener("click", async () => {
+      const link = referralLinkInput?.value || "";
+      if (!link) return;
+      try {
+        await navigator.clipboard.writeText(link);
+        setReferralStatus("Invite link copied.");
+      } catch {
+        referralLinkInput?.select();
+        setReferralStatus("Press Ctrl+C (or Cmd+C) to copy the selected link.");
+      }
+    });
+  }
+
+  if (referralClaimBtn) {
+    referralClaimBtn.addEventListener("click", async () => {
+      const code = String(referralClaimCode?.value || "").trim().toUpperCase();
+      if (!/^[A-Z0-9]{6,16}$/.test(code)) {
+        setReferralStatus("Enter the invite code from your friend's link (the part after ?invite=).");
+        return;
+      }
+      referralClaimBtn.disabled = true;
+      try {
+        await request("/v1/referrals/claim", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${authToken}` },
+          body: JSON.stringify({ code })
+        });
+        if (referralClaimCode) referralClaimCode.value = "";
+        await refreshReferrals();
+        setReferralStatus("Your friend's invite was added. Launch Minecraft once with Fishbattery Launcher to give them credit.");
+      } catch (error) {
+        let message = "Could not use that code right now.";
+        try {
+          message = JSON.parse(error.message).message || message;
+        } catch {
+          // not a JSON error body
+        }
+        setReferralStatus(message);
+      } finally {
+        referralClaimBtn.disabled = false;
+      }
+    });
+  }
+
   async function parseResponse(response) {
     const text = await response.text();
     let parsed = text;
@@ -542,6 +687,7 @@
     localStorage.setItem("fishbattery.account", JSON.stringify(account));
     await refreshDiscordLinkStatus();
     await refreshSessions();
+    await loadReferrals();
     setStatus("You are signed in.");
   }
 

@@ -108,6 +108,7 @@
     var t = String(tier || "free").toLowerCase();
     if (t === "founder") return "Founder";
     if (t === "premium") return "Premium";
+    if (t === "referral") return "Referral";
     return "Free";
   }
 
