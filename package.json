@@ -5,6 +5,8 @@
   "description": "Standalone website for Fishbattery Launcher",
   "scripts": {
     "dev": "npx serve . -l 5176",
-    "start": "npx serve . -l 5176"
+    "start": "npx serve . -l 5176",
+    "build:blog": "node scripts/build-blog.mjs",
+    "test": "node --test scripts/build-blog.test.mjs"
   }
 }

@@ -34,8 +34,62 @@
   </url>
   <url>
     <loc>https://fishbattery.app/blog.html</loc>
-    <lastmod>2026-02-28</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
+  <!-- blog:sitemap:start -->
+  <url>
+    <loc>https://fishbattery.app/blog-v0-7-0.html</loc>
+    <lastmod>2026-03-28</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/blog-v0-6-3.html</loc>
+    <lastmod>2026-03-25</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/blog-v0-6-2.html</loc>
+    <lastmod>2026-03-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/blog-v0-6-1.html</loc>
+    <lastmod>2026-03-20</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/blog-v0-6-0.html</loc>
+    <lastmod>2026-03-18</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/blog-v0-5-2.html</loc>
+    <lastmod>2026-03-15</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/blog-v0-5-1.html</loc>
+    <lastmod>2026-03-14</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/blog-v0-5-0.html</loc>
+    <lastmod>2026-03-14</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/blog-v0-4-15.html</loc>
+    <lastmod>2026-03-14</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/blog-v0-4-14.html</loc>
+    <lastmod>2026-03-14</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/blog-v0-4-13.html</loc>
+    <lastmod>2026-03-13</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/blog-v0-4-11.html</loc>
+    <lastmod>2026-03-13</lastmod>
+  </url>
+  <url>
+    <loc>https://fishbattery.app/blog-v0-4-10.html</loc>
+    <lastmod>2026-03-12</lastmod>
+  </url>
+  <!-- blog:sitemap:end -->
   <url>
     <loc>https://fishbattery.app/help.html</loc>
     <lastmod>2026-12-03</lastmod>
