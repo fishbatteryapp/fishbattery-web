@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="/assets/branding/Fishbattery_Logo_Full.png" sizes="any">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Usage stats - Fishbattery</title>
+    <meta name="description" content="Internal usage statistics for the Fishbattery website and launcher." />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="canonical" href="https://fishbattery.app/stats" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="ads-page">
+    <div class="bg"></div>
+    <main class="page narrow">
+      <header class="topbar card">
+        <div class="top-left">
+          <a class="brand" href="./index.html">Fishbattery</a>
+          <nav class="top-links">
+            <a href="./affiliate-admin.html">Admin dashboard</a>
+            <a href="./stats.html" class="active">Usage stats</a>
+            <a href="./account.html">Account</a>
+          </nav>
+        </div>
+      </header>
+
+      <header class="card ads-hero">
+        <p class="kicker">Internal</p>
+        <h1>Usage stats</h1>
+        <p class="lead">Cookieless, first-party statistics from the website and the launcher. Visitors are unique per day: the same person on two days counts twice.</p>
+        <p id="statsNotice" class="hint" role="status">Enter your admin key to load the numbers.</p>
+      </header>
+
+      <section class="card dashboard-controls stats-controls">
+        <div class="field">
+          <span>Admin key</span>
+          <input id="statsKey" type="password" placeholder="Railway ADMIN_API_KEY" autocomplete="off" />
+        </div>
+        <div class="field">
+          <span>Source</span>
+          <select id="statsSource">
+            <option value="web">Website</option>
+            <option value="launcher">Launcher</option>
+          </select>
+        </div>
+        <div class="field">
+          <span>Range</span>
+          <select id="statsDays">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="365">Last 12 months</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button id="statsLoad" class="btn btn-primary" type="button">Load</button>
+        </div>
+      </section>
+
+      <section class="ads-kpi-grid">
+        <article class="card ads-kpi-card">
+          <p class="ads-kpi-label">Visitors (daily unique, summed)</p>
+          <p id="statsVisitors" class="ads-kpi-value">–</p>
+        </article>
+        <article class="card ads-kpi-card">
+          <p id="statsViewsLabel" class="ads-kpi-label">Pageviews</p>
+          <p id="statsViews" class="ads-kpi-value">–</p>
+        </article>
+        <article class="card ads-kpi-card">
+          <p class="ads-kpi-label">All events</p>
+          <p id="statsEvents" class="ads-kpi-value">–</p>
+        </article>
+      </section>
+
+      <section class="card stats-chart-card">
+        <h2>Visitors per day</h2>
+        <div id="statsChart" class="stats-chart" role="img" aria-label="Visitors per day"></div>
+        <div id="statsTooltip" class="stats-tooltip" hidden></div>
+        <details class="stats-table-toggle">
+          <summary>Show as table</summary>
+          <table class="stats-table">
+            <thead><tr><th>Day</th><th>Visitors</th><th id="statsDailyViewsHead">Pageviews</th><th>Events</th></tr></thead>
+            <tbody id="statsDailyRows"></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section id="statsLists" class="stats-lists"></section>
+    </main>
+
+    <script src="./config.js"></script>
+    <script src="./stats.js"></script>
+  </body>
+</html>
