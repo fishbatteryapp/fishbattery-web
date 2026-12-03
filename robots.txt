@@ -1,8 +1,9 @@
 User-agent: *
 Allow: /
-Disallow: /account.html
-Disallow: /login.html
-Disallow: /upgrade.html
-Disallow: /profile.html
+# Sign-in-only pages. Prefix rules cover both /page and /page.html.
+Disallow: /account
+Disallow: /login
+Disallow: /upgrade
+Disallow: /profile
 
 Sitemap: https://fishbattery.app/sitemap.xml
