@@ -1,7 +1,7 @@
 // Public profile page renderer.
-// Input:
-// - Preferred: stable profile id from ?u=... (fetched from API).
-// - Legacy fallback: compact snapshot payload from ?p=....
+// Input: the profile id from ?u=... (fetched from the API). Who the player is (name, plan,
+// avatar) and their cape come from the API's account data, not from what the launcher published.
+// Old ?p=... snapshot links are no longer rendered: anyone could put any name or badge in one.
 
 
 function getApiBases() {
@@ -26,21 +26,6 @@ async function requestPublicProfile(shareId) {
     }
   }
   throw lastError;
-}
-
-function decodePayload(raw) {
-  const normalized = String(raw || "")
-    .replace(/-/g, "+")
-    .replace(/_/g, "/");
-  const padLen = normalized.length % 4 === 0 ? 0 : 4 - (normalized.length % 4);
-  const padded = normalized + "=".repeat(padLen);
-  const binary = atob(padded);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i += 1) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  const json = new TextDecoder().decode(bytes);
-  return JSON.parse(json);
 }
 
 function text(el, value) {
@@ -69,11 +54,10 @@ function formatTierLabel(tierRaw) {
 function render() {
   const params = new URLSearchParams(window.location.search);
   const shareId = String(params.get("u") || params.get("id") || "").trim();
-  const payloadRaw = params.get("p");
   const missing = document.getElementById("profileMissing");
   const root = document.getElementById("profileRoot");
 
-  const renderPayload = (payload) => {
+  const renderPayload = (payload, updatedAt) => {
     if (!payload || typeof payload !== "object") {
       if (missing) missing.style.display = "";
       if (root) root.style.display = "none";
@@ -84,13 +68,30 @@ function render() {
 
     const name = payload.player?.displayName || "Fishbattery Player";
     const tier = formatTierLabel(payload.player?.tier);
-    const generatedAt = payload.generatedAt
-      ? new Date(payload.generatedAt).toLocaleString()
-      : "Unknown";
+    const sharedAt = Number(updatedAt) || Date.parse(payload.generatedAt || "") || 0;
+    const memberSince = Number(payload.player?.memberSince) || 0;
+    const meta = [];
+    if (sharedAt) meta.push(`Shared ${new Date(sharedAt).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })}`);
+    if (memberSince) meta.push(`member since ${new Date(memberSince).toLocaleDateString(undefined, { year: "numeric", month: "long" })}`);
 
+    document.title = `${name} - Fishbattery profile`;
     text(document.getElementById("profileName"), name);
-    text(document.getElementById("profileMeta"), `Shared on ${generatedAt}`);
+    text(document.getElementById("profileMeta"), meta.join(", "));
     text(document.getElementById("profileTierBadge"), tier);
+
+    const capeCard = document.getElementById("profileCapeCard");
+    const capeVisualRoot = document.getElementById("profileCapeVisual");
+    const cape = payload.cape && typeof payload.cape === "object" ? payload.cape : null;
+    if (capeCard && capeVisualRoot) {
+      capeVisualRoot.textContent = "";
+      if (cape && window.FishbatteryCapes) {
+        capeVisualRoot.appendChild(window.FishbatteryCapes.capeVisual(cape));
+        text(document.getElementById("profileCapeName"), cape.name || "Fishbattery cape");
+        capeCard.hidden = false;
+      } else {
+        capeCard.hidden = true;
+      }
+    }
 
     const avatarUrl = String(payload.player?.avatarUrl || "").trim();
     const avatar = document.getElementById("profileAvatar");
@@ -143,8 +144,11 @@ function render() {
     const bm = payload.benchmark;
     text(
       document.getElementById("profileBenchmark"),
-      bm
-        ? `${bm.avgFps} FPS avg / ${bm.low1Fps} 1% low (${bm.profile}) on ${bm.instanceName}`
+      bm && bm.avgFps != null
+        ? `${bm.avgFps} FPS avg` +
+            (bm.low1Fps != null ? ` / ${bm.low1Fps} 1% low` : "") +
+            (bm.profile ? ` (${bm.profile})` : "") +
+            (bm.instanceName ? ` on ${bm.instanceName}` : "")
         : "No benchmark data was shared for this profile."
     );
 
@@ -183,8 +187,7 @@ function render() {
   if (shareId) {
     requestPublicProfile(shareId)
       .then((response) => {
-        const payload = response?.payload;
-        renderPayload(payload);
+        renderPayload(response?.payload, response?.updatedAt);
       })
       .catch(() => {
         if (missing) missing.style.display = "";
@@ -193,18 +196,8 @@ function render() {
     return;
   }
 
-  if (!payloadRaw) {
-    if (missing) missing.style.display = "";
-    if (root) root.style.display = "none";
-    return;
-  }
-
-  try {
-    renderPayload(decodePayload(payloadRaw));
-  } catch {
-    if (missing) missing.style.display = "";
-    if (root) root.style.display = "none";
-  }
+  if (missing) missing.style.display = "";
+  if (root) root.style.display = "none";
 }
 
 render();
