@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Fishbattery Launcher release notes</title>
+  <id>https://fishbattery.app/blog.html</id>
+  <link rel="alternate" type="text/html" href="https://fishbattery.app/blog.html"/>
+  <link rel="self" type="application/atom+xml" href="https://fishbattery.app/blog.xml"/>
+  <updated>2026-03-28T00:00:00Z</updated>
+  <author><name>Fishbattery</name></author>
+  <entry>
+    <title>Fishbattery Launcher v0.7.0</title>
+    <id>https://fishbattery.app/blog-v0-7-0.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-7-0.html"/>
+    <updated>2026-03-28T00:00:00Z</updated>
+    <summary>Added a major launcher UI overhaul across Quick Actions, instance pages, worlds, settings, icons, and overall navigation to make the app faster to scan and cleaner to use.</summary>
+    <content type="html">&lt;h2&gt;Added&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Added a major launcher UI overhaul across Quick Actions, instance pages, worlds, settings, icons, and overall navigation to make the app faster to scan and cleaner to use.&lt;/li&gt;  &lt;li&gt;Added dedicated cloud world sync with manual world picking, automatic picked-world uploads every 5 minutes when changes are detected, cross-device world downloads, synced-world Home shortcuts, usage/limit summaries, and remove-sync controls.&lt;/li&gt;  &lt;li&gt;Added extended bundled Java 25 runtime support in release builds for newer Minecraft setups.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Changed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Expanded launcher support for newer Minecraft versions, including refreshed latest-version flows centered around Minecraft &lt;code&gt;1.21.11&lt;/code&gt;.&lt;/li&gt;  &lt;li&gt;Refined Quick Actions into a denser, less bloated layout while keeping recent instances, recent worlds and servers, synced worlds, and discover sections intact.&lt;/li&gt;  &lt;li&gt;Updated Premium messaging across the launcher and website to clearly advertise up to &lt;code&gt;10&lt;/code&gt; cloud-synced worlds with &lt;code&gt;40 GB&lt;/code&gt; total storage.&lt;/li&gt;  &lt;li&gt;Updated cloud sync handling on the service side, including dedicated world-sync storage and newer sync-state handling. If you experience missing sync data, disabled sync actions, or unusual cross-device sync behavior after updating, please open a support ticket in the Fishbattery Discord so we can help quickly.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fixed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Fixed cloud world sync action states so sync/remove actions now show clearer in-progress feedback and refresh correctly after changes.&lt;/li&gt;  &lt;li&gt;Fixed multiple world and server action rows to use the correct iconography and more consistent button behavior across the refreshed UI.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Fishbattery Launcher v0.6.3</title>
+    <id>https://fishbattery.app/blog-v0-6-3.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-6-3.html"/>
+    <updated>2026-03-25T00:00:00Z</updated>
+    <summary>Fixed Microsoft/Minecraft account sessions being launched with stale auth tokens by refreshing the Microsoft, Xbox, XSTS, and Minecraft session chain before each launch.</summary>
+    <content type="html">&lt;h2&gt;Fixed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Fixed Microsoft/Minecraft account sessions being launched with stale auth tokens by refreshing the Microsoft, Xbox, XSTS, and Minecraft session chain before each launch.&lt;/li&gt;  &lt;li&gt;Fixed multiplayer server joins failing after an account had been added earlier and its stored Minecraft session had gone stale.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Fishbattery Launcher v0.6.2</title>
+    <id>https://fishbattery.app/blog-v0-6-2.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-6-2.html"/>
+    <updated>2026-03-21T00:00:00Z</updated>
+    <summary>Fixed legacy Forge and other older modpack launches failing when library metadata pointed at dead or moved Maven artifact hosts.</summary>
+    <content type="html">&lt;h2&gt;Fixed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Fixed legacy Forge and other older modpack launches failing when library metadata pointed at dead or moved Maven artifact hosts.&lt;/li&gt;  &lt;li&gt;Added broader fallback repository retries for launch-time library downloads across Maven Central, Mojang, Forge, NeoForged, Fabric, Quilt, Mohist, and Sponge-compatible artifact paths.&lt;/li&gt;  &lt;li&gt;Fixed legacy &lt;code&gt;java3d:vecmath:1.5.2&lt;/code&gt; resolution by remapping it to the live &lt;code&gt;javax.vecmath&lt;/code&gt; artifact coordinates on Maven Central.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Fishbattery Launcher v0.6.1</title>
+    <id>https://fishbattery.app/blog-v0-6-1.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-6-1.html"/>
+    <updated>2026-03-20T00:00:00Z</updated>
+    <summary>Added a Play Latest Version action in the library for quickly spinning up a fresh vanilla instance.</summary>
+    <content type="html">&lt;h2&gt;Added&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Added a &lt;code&gt;Play Latest Version&lt;/code&gt; action in the library for quickly spinning up a fresh vanilla instance.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Changed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Refreshed Fishbattery branding across the launcher splash screen, website branding, and packaged app icons so the app presents a more consistent identity.&lt;/li&gt;  &lt;li&gt;Vanilla quick-play flow now uses cleaner vanilla-specific setup and visuals when creating the latest-version instance.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fixed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Fixed Windows desktop icon updates not reliably rebuilding after icon asset changes, which could leave the taskbar icon stuck on an older logo.&lt;/li&gt;  &lt;li&gt;Fixed launcher icon consistency so the splash screen, favicon, installer assets, and packaged desktop app icon now match.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Fishbattery Launcher v0.6.0</title>
+    <id>https://fishbattery.app/blog-v0-6-0.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-6-0.html"/>
+    <updated>2026-03-18T00:00:00Z</updated>
+    <summary>Added built-in Playit agent download and runtime management so Fishbattery can bring linked Playit tunnels online without a separate Playit install.</summary>
+    <content type="html">&lt;h2&gt;Added&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Added built-in Playit agent download and runtime management so Fishbattery can bring linked Playit tunnels online without a separate Playit install.&lt;/li&gt;  &lt;li&gt;Added a dedicated &lt;code&gt;Multiplayer&lt;/code&gt; Playit flow for setup-code exchange, tunnel management, and auto-LAN hosting.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Changed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Auto-LAN hosting now reuses the same Playit tunnel per instance, disables it when the LAN world closes, and rebinds it to the next LAN port when that instance is opened to LAN again.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fixed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Fixed Playit setup-code exchange in the launcher by routing it through Fishbattery's backend instead of the renderer network layer.&lt;/li&gt;  &lt;li&gt;Fixed Playit custom tunnel creation by sending the required tunnel description field.&lt;/li&gt;  &lt;li&gt;Fixed Playit agent startup by launching the official binary with its required &lt;code&gt;start&lt;/code&gt; mode and secret-file flow.&lt;/li&gt;  &lt;li&gt;Fixed Playit tunnel summaries so local IP and local port display correctly in the launcher UI.&lt;/li&gt;  &lt;li&gt;Fixed Playit auto-LAN tunnel updates by using Playit's tunnel-config endpoint for local port rebinding instead of relying on the generic update call.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Fishbattery Launcher v0.5.2</title>
+    <id>https://fishbattery.app/blog-v0-5-2.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-5-2.html"/>
+    <updated>2026-03-15T00:00:00Z</updated>
+    <summary>Added a startup splash screen that stays visible until the launcher is ready.</summary>
+    <content type="html">&lt;h2&gt;Added&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Added a startup splash screen that stays visible until the launcher is ready.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Changed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Simplified the startup splash so it uses a single clean surface.&lt;/li&gt;  &lt;li&gt;Removed rounded window treatment so the launcher matches Windows' actual square native frame.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fixed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Fixed updater confirmation flow so it shows active loading/progress state while the update is downloading or applying.&lt;/li&gt;  &lt;li&gt;Fixed ad impression tracking so impressions only count while the ad is actively visible in the launcher UI.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Fishbattery Launcher v0.5.1</title>
+    <id>https://fishbattery.app/blog-v0-5-1.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-5-1.html"/>
+    <updated>2026-03-14T00:00:00Z</updated>
+    <summary>Tauri release builds now stage bundled Java runtimes into release resources and verify they are present before packaging.</summary>
+    <content type="html">&lt;h2&gt;Changed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Tauri release builds now stage bundled Java runtimes into release resources and verify they are present before packaging.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fixed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Fixed NeoForge installer recovery for profiles like &lt;code&gt;neoforge-21.1.219&lt;/code&gt; that do not include the Minecraft version in the profile id string.&lt;/li&gt;  &lt;li&gt;Fixed launcher releases missing bundled runtime payloads required for bundled Java discovery.&lt;/li&gt;  &lt;li&gt;Fixed skin and cape selection in the Capes view feeling like a full page refresh by reusing returned profile state and preserving scroll position.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Fishbattery Launcher v0.5.0</title>
+    <id>https://fishbattery.app/blog-v0-5-0.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-5-0.html"/>
+    <updated>2026-03-14T00:00:00Z</updated>
+    <summary>Added direct import of installed local CurseForge and Modrinth profiles from their default launcher folders.</summary>
+    <content type="html">&lt;h2&gt;Added&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Added direct import of installed local CurseForge and Modrinth profiles from their default launcher folders.&lt;/li&gt;  &lt;li&gt;Added a dedicated &lt;code&gt;Import&lt;/code&gt; workspace in the instance editor for archive/profile import into the current instance.&lt;/li&gt;  &lt;li&gt;Added installed-mod search with alphabetical sorting in the instance editor.&lt;/li&gt;  &lt;li&gt;Added clearer in-progress overlays and status messaging for create, save, install, and import actions.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Changed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Reworked the instance editor into clearer &lt;code&gt;Create&lt;/code&gt;, &lt;code&gt;Installed&lt;/code&gt;, and &lt;code&gt;Discover&lt;/code&gt; workflows depending on context.&lt;/li&gt;  &lt;li&gt;Moved &lt;code&gt;Join Server&lt;/code&gt; to each instance card instead of a single top-level button.&lt;/li&gt;  &lt;li&gt;Vanilla instances now run on Fabric internally for Fishbattery cape support while still displaying as vanilla in the UI.&lt;/li&gt;  &lt;li&gt;Delete actions now use the icon action area on instance cards instead of breaking button-row alignment.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fixed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Fixed Microsoft account login with a Rust-native device-code flow and improved error reporting.&lt;/li&gt;  &lt;li&gt;Fixed local Modrinth profile imports being detected/imported as &lt;code&gt;unknown | vanilla&lt;/code&gt; instead of their real loader/version.&lt;/li&gt;  &lt;li&gt;Fixed custom/player-made modpack imports so &lt;code&gt;.mrpack&lt;/code&gt; archives, Modrinth indexes, CurseForge manifests, and saved world/config data are preserved more reliably.&lt;/li&gt;  &lt;li&gt;Fixed discover mods/packs lists showing results incompatible with the current Minecraft version or mod loader.&lt;/li&gt;  &lt;li&gt;Fixed legacy Forge launches failing on &lt;code&gt;lzma:lzma:0.0.1&lt;/code&gt; by adding working fallback download sources.&lt;/li&gt;  &lt;li&gt;Fixed extra Windows command prompt flashes during launch-time Java/runtime helper execution.&lt;/li&gt;  &lt;li&gt;Fixed launcher cape binding so other players no longer inherit the local player's selected cape.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Fishbattery Launcher v0.4.15</title>
+    <id>https://fishbattery.app/blog-v0-4-15.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-4-15.html"/>
+    <updated>2026-03-14T00:00:00Z</updated>
+    <summary>Moved Join Server from the global toolbar onto each instance card, using that instance's preferred server.</summary>
+    <content type="html">&lt;h2&gt;Changed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Moved &lt;code&gt;Join Server&lt;/code&gt; from the global toolbar onto each instance card, using that instance's preferred server.&lt;/li&gt;  &lt;li&gt;Pack-backed preset combo actions in the instance editor now apply the same Modrinth-backed preset source used during instance creation.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Fishbattery Launcher v0.4.14</title>
+    <id>https://fishbattery.app/blog-v0-4-14.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-4-14.html"/>
+    <updated>2026-03-14T00:00:00Z</updated>
+    <summary>Microsoft account sign-in now uses a Rust-native browser/device-code flow in the Tauri backend instead of the bundled Node/MSMC helper runtime.</summary>
+    <content type="html">&lt;h2&gt;Changed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Microsoft account sign-in now uses a Rust-native browser/device-code flow in the Tauri backend instead of the bundled Node/MSMC helper runtime.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fixed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Fixed Microsoft account sign-in failing after browser approval during the Xbox/Minecraft token exchange.&lt;/li&gt;  &lt;li&gt;Fixed launcher auth errors surfacing as &lt;code&gt;[object Object]&lt;/code&gt; instead of a readable sign-in failure message.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Fishbattery Launcher v0.4.13</title>
+    <id>https://fishbattery.app/blog-v0-4-13.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-4-13.html"/>
+    <updated>2026-03-13T00:00:00Z</updated>
+    <summary>Microsoft account sign-in now completes in the system browser using a localhost callback flow instead of MSMC's built-in popup launcher flow.</summary>
+    <content type="html">&lt;h2&gt;Changed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Microsoft account sign-in now completes in the system browser using a localhost callback flow instead of MSMC's built-in popup launcher flow.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fixed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Fixed Microsoft login hitting Microsoft's removed &lt;code&gt;oauth20_desktop.srf&lt;/code&gt; redirect page during account connection.&lt;/li&gt;  &lt;li&gt;Fixed repeated Windows registry lookup errors during Microsoft sign-in on systems where MSMC could not resolve a compatible browser path.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Fishbattery Launcher v0.4.11</title>
+    <id>https://fishbattery.app/blog-v0-4-11.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-4-11.html"/>
+    <updated>2026-03-13T00:00:00Z</updated>
+    <summary>Added resilient Forge profile fallback for legacy installers by importing/deriving profile data when the installer does not generate a launcher profile.</summary>
+    <content type="html">&lt;h2&gt;Added&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Added resilient Forge profile fallback for legacy installers by importing/deriving profile data when the installer does not generate a launcher profile.&lt;/li&gt;  &lt;li&gt;Added Modrinth &lt;code&gt;.mrpack&lt;/code&gt; dependency parsing so installs can use pack-declared Minecraft/loader versions directly.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Changed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Loader installer resolution now tries legacy Forge version forms automatically (including &lt;code&gt;mc-loader&lt;/code&gt; and &lt;code&gt;mc-loader-mc&lt;/code&gt;) and keeps the resolved installer version in instance metadata.&lt;/li&gt;  &lt;li&gt;Skin/cape sidebar mannequin is now initialized globally and kept active across pages instead of only after opening Skin &amp;amp; Capes.&lt;/li&gt;  &lt;li&gt;Launcher dialogs (&lt;code&gt;alert&lt;/code&gt;/&lt;code&gt;confirm&lt;/code&gt;/&lt;code&gt;prompt&lt;/code&gt;) now use the unified Fishbattery modal style.&lt;/li&gt;  &lt;li&gt;Sidebar mannequin UI now renders as a single card block (removed nested inner card frame).&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fixed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Fixed old Forge preset launches failing with &lt;code&gt;installer completed but no launch profile was generated&lt;/code&gt;.&lt;/li&gt;  &lt;li&gt;Fixed Windows launch-time command prompt flashes by hiding console windows for Java probes and hook command execution.&lt;/li&gt;  &lt;li&gt;Fixed Modrinth pack installs choosing wrong compatibility versions in some Forge scenarios (for example PvP 1.8.9 selecting 1.12.2).&lt;/li&gt;  &lt;li&gt;Fixed launcher cape catalog sync to merge authenticated and public cape payloads, improving visibility of newly added free capes.&lt;/li&gt;  &lt;li&gt;Improved Minecraft session-expired messaging for official skin/cape update/upload calls.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Fishbattery Launcher v0.4.10</title>
+    <id>https://fishbattery.app/blog-v0-4-10.html</id>
+    <link rel="alternate" type="text/html" href="https://fishbattery.app/blog-v0-4-10.html"/>
+    <updated>2026-03-12T00:00:00Z</updated>
+    <summary>Added preset-backed Modrinth pack installs for:</summary>
+    <content type="html">&lt;h2&gt;Added&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Added preset-backed Modrinth pack installs for:    &lt;ul&gt;      &lt;li&gt;&lt;code&gt;Max FPS&lt;/code&gt; -&amp;gt; &lt;code&gt;fishbattery-fps&lt;/code&gt;&lt;/li&gt;      &lt;li&gt;&lt;code&gt;PvP Ready&lt;/code&gt; -&amp;gt; &lt;code&gt;fishbattery-pvp&lt;/code&gt;&lt;/li&gt;    &lt;/ul&gt;  &lt;/li&gt;  &lt;li&gt;Added loader/version compatibility checks for pack-backed presets in the create/edit modal.&lt;/li&gt;  &lt;li&gt;Added launcher startup sign-in prompt when no Fishbattery account session is active.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Changed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Preset availability UI now shows explicit state:    &lt;ul&gt;      &lt;li&gt;&lt;code&gt;Checking upload availability...&lt;/code&gt;&lt;/li&gt;      &lt;li&gt;&lt;code&gt;Not uploaded for &amp;lt;loader&amp;gt; &amp;lt;version&amp;gt;&lt;/code&gt;&lt;/li&gt;    &lt;/ul&gt;  &lt;/li&gt;  &lt;li&gt;Non-pack presets now display &lt;code&gt;(coming soon)&lt;/code&gt; and are unselectable.&lt;/li&gt;  &lt;li&gt;Release workflow is temporarily Windows-only.&lt;/li&gt;  &lt;li&gt;Auth API access token TTL is now configurable via &lt;code&gt;ACCESS_TOKEN_TTL&lt;/code&gt; / &lt;code&gt;AUTH_ACCESS_TOKEN_TTL&lt;/code&gt; (default &lt;code&gt;30d&lt;/code&gt;).&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fixed&lt;/h2&gt;&lt;ul&gt;  &lt;li&gt;Cloud sync auth failures now invalidate stale launcher sessions and prompt re-auth cleanly (&lt;code&gt;Session expired. Please sign in again.&lt;/code&gt;).&lt;/li&gt;  &lt;li&gt;CurseForge browse missing-key UX now shows a clear, actionable message instead of raw provider error text.&lt;/li&gt;  &lt;li&gt;Release workflow now materializes &lt;code&gt;src-tauri/resources/secrets/curseforge-api-key.txt&lt;/code&gt; from &lt;code&gt;FISHBATTERY_CURSEFORGE_API_KEY&lt;/code&gt; during CI builds.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+</feed>
