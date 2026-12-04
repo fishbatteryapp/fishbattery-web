@@ -37,6 +37,43 @@
 
   ensurePhotoCredit();
 
+  // Small screens: fold the nav links and account actions behind a Menu button.
+  function initMobileMenu() {
+    const topbar = document.querySelector(".topbar");
+    const left = topbar && topbar.querySelector(".top-left");
+    const links = topbar && topbar.querySelector(".top-links");
+    if (!topbar || !left || !links || topbar.querySelector(".nav-toggle")) return;
+    if (!links.id) links.id = "siteNavLinks";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "btn nav-toggle";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", links.id);
+    toggle.innerHTML =
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span>Menu</span>';
+    const brand = left.querySelector(".brand");
+    if (brand && brand.nextSibling) left.insertBefore(toggle, brand.nextSibling);
+    else left.appendChild(toggle);
+    topbar.classList.add("has-menu");
+
+    function setOpen(open) {
+      topbar.classList.toggle("menu-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    toggle.addEventListener("click", () => setOpen(!topbar.classList.contains("menu-open")));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && topbar.classList.contains("menu-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    links.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
+    });
+  }
+
+  initMobileMenu();
+
   // All pages that use this script provide an auth action container.
   const container = document.getElementById("authActions");
   if (!container) return;
