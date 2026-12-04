@@ -175,7 +175,9 @@
         plan,
         successUrl: urls.successUrl,
         cancelUrl: urls.cancelUrl,
-        referralCode
+        referralCode,
+        // Pay in the currency the pricing page showed (when Stripe has it for this country).
+        country: window.FishbatteryConfig.visitorCountry()
       })
     });
     if (data && data.url) window.location.href = data.url;
