@@ -5,6 +5,22 @@
   const primaryCta = document.getElementById("heroPrimaryCta");
   if (!primaryCta) return;
 
+  // Name the visitor's platform on the button. macOS and Linux builds are in beta for now.
+  const label = document.getElementById("heroPrimaryLabel");
+  const ua = navigator.userAgent;
+  // Phones and tablets can't run the launcher: keep the link to the downloads page.
+  if (/iPhone|iPad|iPod|Android/.test(ua)) return;
+  if (/Macintosh|Mac OS X/.test(ua)) {
+    if (label) label.textContent = "Download the macOS beta";
+    primaryCta.href = "./beta.html";
+    return;
+  }
+  if (/Linux|X11|CrOS/.test(ua) && !/Android/.test(ua)) {
+    if (label) label.textContent = "Download the Linux beta";
+    primaryCta.href = "./beta.html";
+    return;
+  }
+
   try {
     // Query latest GitHub release.
     const response = await fetch(
@@ -194,4 +210,29 @@
       void close();
     }
   });
+})();
+
+(function initHeadlineRoll() {
+  // Roll the headline noun (modpacks, mods, worlds...). Static for reduced motion.
+  const el = document.querySelector(".roll");
+  if (!el || !el.animate) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const words = String(el.dataset.words || "").split(",").filter(Boolean);
+  if (words.length < 2) return;
+  const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+  let index = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    el.animate(
+      [{ transform: "none", opacity: 1 }, { transform: "translateY(-0.35em)", opacity: 0 }],
+      { duration: 220, easing: "ease-in", fill: "forwards" }
+    ).finished.then(() => {
+      index = (index + 1) % words.length;
+      el.textContent = words[index];
+      el.animate(
+        [{ transform: "translateY(0.35em)", opacity: 0 }, { transform: "none", opacity: 1 }],
+        { duration: 380, easing: ease, fill: "forwards" }
+      );
+    });
+  }, 2600);
 })();

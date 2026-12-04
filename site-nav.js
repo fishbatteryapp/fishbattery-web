@@ -92,12 +92,12 @@
   }
 
   // Logged-out rendering:
-  // - Show Login / Create account buttons.
+  // - Show a Log in link and a Download button.
   // - Toggle helper classes used by page content (`show-logged-in/out`).
   function renderLoggedOut() {
     container.innerHTML = `
-      <a class="btn" href="./login.html">Log in</a>
-      <a class="btn btn-primary" href="./login.html?mode=register">Create account</a>
+      <a class="nav-login" href="./login.html">Log in</a>
+      <a class="btn" href="./download.html">Download</a>
     `;
     for (const el of document.querySelectorAll(".show-logged-out")) {
       el.classList.remove("hidden");

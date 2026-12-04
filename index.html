@@ -5,13 +5,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fishbattery Launcher - Fast Modded Minecraft Launcher</title>
-    <meta name="description" content="Fishbattery Launcher is a fast, clean Minecraft launcher with mod support, cloud sync, and full customization. Play modded Minecraft in seconds." />
+    <meta name="description" content="Fishbattery is a free, open-source Minecraft launcher for modded play. Import your instances from Prism, Modrinth App or CurseForge, install modpacks, and keep your setup and worlds in sync." />
     <meta name="keywords" content="minecraft launcher, modded minecraft, fabric launcher, minecraft mods, fishbattery launcher" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Fishbattery" />
     <meta property="og:title" content="Fishbattery Launcher - Fast Modded Minecraft Launcher" />
-    <meta property="og:description" content="Play modded Minecraft in seconds with cloud sync, performance presets, and full customization." />
+    <meta property="og:description" content="Free, open-source Minecraft launcher for modded play. Import from Prism, Modrinth App or CurseForge and keep your setup in sync." />
     <meta property="og:url" content="https://fishbattery.app/" />
     <meta property="og:image" content="https://fishbattery.app/assets/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -19,9 +19,11 @@
     <meta property="og:image:alt" content="Fishbattery Launcher home screen" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Fishbattery Launcher - Fast Modded Minecraft Launcher" />
-    <meta name="twitter:description" content="Play modded Minecraft in seconds with cloud sync, performance presets, and full customization." />
+    <meta name="twitter:description" content="Free, open-source Minecraft launcher for modded play. Import from Prism, Modrinth App or CurseForge and keep your setup in sync." />
     <meta name="twitter:image" content="https://fishbattery.app/assets/og-image.jpg" />
+    <link rel="preload" href="./assets/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./home.css" />
     <link rel="canonical" href="https://fishbattery.app/" />
     <script type="application/ld+json">
       {
@@ -60,7 +62,7 @@
             "operatingSystem": "Windows, macOS, Linux",
             "url": "https://fishbattery.app/",
             "downloadUrl": "https://fishbattery.app/download",
-            "description": "A fast, clean Minecraft launcher with mod support, cloud sync, and full customization.",
+            "description": "A free, open-source Minecraft launcher for modded play, with instance import, modpacks and cloud sync.",
             "softwareRequirements": "Minecraft: Java Edition",
             "screenshot": "https://fishbattery.app/assets/launcher-home.webp",
             "image": "https://fishbattery.app/assets/og-image.jpg",
@@ -78,277 +80,280 @@
     </script>
   </head>
   <body class="home-page">
-    <div class="bg"></div>
-    <main class="page">
-      <!-- Global site topbar and auth action mount point -->
-      <header class="topbar card">
-        <div class="top-left">
-          <a class="brand" href="./index.html">Fishbattery</a>
-          <nav class="top-links">
-            <a href="./download.html">Download</a>
-            <a href="./pricing.html">Pricing</a>
-            <a href="./docs.html">Docs</a>
-            <a href="./blog.html">Blog</a>
-            <a href="./help.html">Help</a>
-            <a href="https://discord.gg/yT5zRsRXsf" target="_blank" rel="noreferrer">Discord</a>
-          </nav>
-        </div>
-        <div id="authActions" class="actions"></div>
-      </header>
-
-      <!-- Hero section with primary CTA -->
-      <header class="hero card">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="kicker">Fishbattery Launcher</p>
-            <h1>Minecraft in 2 clicks</h1>
-
-            <p class="lead">
-              Sync your entire setup across devices<br />
-              Customize everything<br />
-              Play optimized modpacks in seconds
-            </p>
-            
-            <p class="hint hero-micro">
-              Cloud sync • Performance presets • Fully customizable • Free to start
-            </p>
-            <div class="actions hero-actions">
-              <a id="heroPrimaryCta" class="btn btn-primary" href="./download.html">Download for windows</a>
-              <a class="btn" href="./download.html">All downloads</a>
-              <a class="btn" href="https://github.com/fishbatteryapp/FishbatteryLauncher" target="_blank" rel="noreferrer">View on GitHub</a>
+    <div class="home">
+      <div class="home-hero">
+        <div class="home-hero-scene" aria-hidden="true"></div>
+        <div class="home-nav">
+          <div class="wrap">
+          <header class="topbar">
+            <div class="top-left">
+              <a class="brand" href="./index.html">Fishbattery</a>
+              <nav class="top-links">
+                <a href="./download.html">Download</a>
+                <a href="./pricing.html">Pricing</a>
+                <a href="./docs.html">Docs</a>
+                <a href="./blog.html">Blog</a>
+                <a href="./help.html">Help</a>
+                <a href="https://discord.gg/yT5zRsRXsf" target="_blank" rel="noreferrer">Discord</a>
+              </nav>
             </div>
-            <div class="trust-strip" aria-label="Trust indicators">
-              <span>Free</span>
-              <span>Open source</span>
-              <span>Cross-device sync</span>
+            <div id="authActions" class="actions"></div>
+          </header>
+          </div>
+        </div>
+        <div class="wrap">
+          <div class="home-hero-copy">
+            <h1 aria-label="Your modpacks, mods, worlds and settings, on every PC you play on">
+              <span aria-hidden="true">Your <span class="roll" data-words="modpacks,mods,worlds,settings,instances">modpacks</span>, on<br />every PC you play on</span>
+            </h1>
+            <p class="home-hero-sub">
+              Fishbattery is a free, open-source Minecraft launcher for modded play. Bring your instances over from Prism,
+              Modrinth App or CurseForge, install modpacks from Modrinth and CurseForge, and keep your setup and worlds in sync.
+            </p>
+            <div class="home-hero-actions">
+              <a class="btn btn-primary btn-lg" id="heroPrimaryCta" href="./download.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+                <span id="heroPrimaryLabel">Download for Windows</span>
+              </a>
+              <a class="text-link" href="./download.html">Other platforms</a>
+            </div>
+            <p class="home-hero-meta">Free · GPL-3.0 · Windows · macOS and Linux in beta</p>
+          </div>
+          <img
+            class="home-hero-shot preview-clickable"
+            fetchpriority="high"
+            src="./assets/launcher-home-2400.webp"
+            width="2400"
+            height="1350"
+            alt="The Fishbattery launcher's home screen: recently played instances, recent worlds and servers, and modpacks to discover"
+          />
+        </div>
+      </div>
+      <div class="home-hero-bottom"></div>
+
+      <main>
+        <section>
+          <div class="wrap">
+            <div class="section-head">
+              <h2>Everything you had, without starting over</h2>
+              <p>Switching launchers usually means rebuilding every instance. Fishbattery picks up where your old one left off.</p>
+            </div>
+
+            <div class="features">
+              <article class="feature f-import">
+                <div class="feature-text">
+                  <h3>Import from the launcher you use now</h3>
+                  <p>Fishbattery finds your Prism Launcher, Modrinth App and CurseForge folders and copies the instances in, mods and settings included.</p>
+                </div>
+                <div class="feature-visual">
+                  <div class="ui" aria-hidden="true">
+                    <div class="ui-head"><span>Import instances</span><span class="count">11 found</span></div>
+                    <div class="ui-row">
+                      <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7" /></svg></span>
+                      <img class="icon icon-logo" src="./assets/icons/prism-launcher.webp" width="32" height="32" alt="" />
+                      <span class="grow"><span class="name">Prism Launcher</span><span class="sub">%APPDATA%\PrismLauncher</span></span>
+                      <span class="count">6 instances</span>
+                    </div>
+                    <div class="ui-row">
+                      <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7" /></svg></span>
+                      <img class="icon icon-logo" src="./assets/icons/modrinth-app.webp" width="32" height="32" alt="" />
+                      <span class="grow"><span class="name">Modrinth App</span><span class="sub">%APPDATA%\ModrinthApp</span></span>
+                      <span class="count">3 instances</span>
+                    </div>
+                    <div class="ui-row">
+                      <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7" /></svg></span>
+                      <img class="icon icon-logo" src="./assets/icons/curseforge.webp" width="32" height="32" alt="" />
+                      <span class="grow"><span class="name">CurseForge</span><span class="sub">~\curseforge\minecraft\Instances</span></span>
+                      <span class="count">2 instances</span>
+                    </div>
+                    <div class="ui-foot"><span class="btn btn-primary">Import 11 instances</span></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="feature f-packs">
+                <div class="feature-text">
+                  <h3>Modpacks from Modrinth and CurseForge</h3>
+                  <p>Search both in one place and install a pack as its own instance, so trying one never touches your main setup.</p>
+                </div>
+                <div class="feature-visual">
+                  <div class="ui" aria-hidden="true">
+                    <div class="ui-row">
+                      <img class="icon" src="./assets/icons/pack-fabulously-optimized.webp" width="32" height="32" alt="" loading="lazy" />
+                      <span class="grow"><span class="name">Fabulously Optimized</span><span class="sub">Modrinth</span></span>
+                      <span class="tag">Fabric · 1.21.1</span>
+                    </div>
+                    <div class="ui-row">
+                      <img class="icon" src="./assets/icons/pack-all-the-mods-10.webp" width="32" height="32" alt="" loading="lazy" />
+                      <span class="grow"><span class="name">All the Mods 10</span><span class="sub">CurseForge</span></span>
+                      <span class="tag">NeoForge · 1.21.1</span>
+                    </div>
+                    <div class="ui-row">
+                      <img class="icon" src="./assets/icons/pack-cobblemon.webp" width="32" height="32" alt="" loading="lazy" />
+                      <span class="grow"><span class="name">Cobblemon Official</span><span class="sub">Modrinth</span></span>
+                      <span class="tag">Fabric · 1.21.1</span>
+                    </div>
+                    <div class="ui-row">
+                      <img class="icon" src="./assets/icons/pack-skyfactory-4.webp" width="32" height="32" alt="" loading="lazy" />
+                      <span class="grow"><span class="name">SkyFactory 4</span><span class="sub">CurseForge</span></span>
+                      <span class="tag">Forge · 1.12.2</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="feature f-sync">
+                <div class="feature-text">
+                  <h3>The same setup on every PC</h3>
+                  <p>Sign in and your instances, mod lists and settings follow you. Pick worlds to sync and keep playing on another machine.</p>
+                </div>
+                <div class="feature-visual">
+                  <div class="devices" aria-hidden="true">
+                    <div class="ui device">
+                      <div class="ui-head">Desktop</div>
+                      <div class="ui-row"><span class="grow"><span class="name">Survival with Sam</span><span class="sub">Fabric · 1.21.1</span></span></div>
+                      <div class="ui-row"><span class="grow"><span class="name">Create base</span><span class="sub">Forge · 1.20.1</span></span></div>
+                      <div class="ui-row"><span class="grow"><span class="name">Skyblock run</span><span class="sub">Forge · 1.12.2</span></span></div>
+                    </div>
+                    <div class="ui device">
+                      <div class="ui-head">Laptop</div>
+                      <div class="ui-row"><span class="grow"><span class="name">Survival with Sam</span><span class="sub">Fabric · 1.21.1</span></span></div>
+                      <div class="ui-row"><span class="grow"><span class="name">Create base</span><span class="sub">Forge · 1.20.1</span></span></div>
+                      <div class="ui-row"><span class="grow"><span class="name">Skyblock run</span><span class="sub">Forge · 1.12.2</span></span></div>
+                    </div>
+                  </div>
+                  <div class="sync-status"><span class="dot"></span>Synced 2 minutes ago</div>
+                </div>
+              </article>
+
+              <article class="feature f-themes">
+                <div class="feature-text">
+                  <h3>Make it yours</h3>
+                  <p>Ocean, OLED and Creeper themes, your own accent colour and background, and adjustable transparency. No plugins needed.</p>
+                </div>
+                <div class="feature-visual">
+                  <img class="preview-clickable" src="./assets/launcher-themes.webp" width="1600" height="900" alt="Theme settings in the launcher" loading="lazy" />
+                </div>
+              </article>
+            </div>
+
+            <div class="facts">
+              <div>
+                <h3>Performance presets</h3>
+                <p>Sensible memory and video settings for modded play, applied when you create an instance.</p>
+              </div>
+              <div>
+                <h3>Java included</h3>
+                <p>The right Java runtime ships with the launcher, so new and old versions run without installing anything.</p>
+              </div>
+              <div>
+                <h3>Each instance on its own</h3>
+                <p>Separate mods, settings and game log per instance, so testing a mod doesn't break your main world.</p>
+              </div>
             </div>
           </div>
-          <figure class="hero-shot">
-            <img
-              class="preview-clickable"
-              src="./assets/launcher-home.webp"
-              alt="Fishbattery launcher home screen"
-              loading="eager"
-              fetchpriority="high" width="1600" height="900" />
-          </figure>
-        </div>
-      </header>
+        </section>
 
-      <!-- Value proposition cards -->
-      <section class="card feature-benefits" id="features">
-        <p class="kicker">What players actually use it for</p>
-        <div class="benefits-grid">
-          <article class="benefit-card">
-            <img class="value-icon" src="./assets/feature-fast-setup.svg" alt="2 click setup icon" loading="lazy" />
-            <h2>2-click setup</h2>
-            <p>Get started quickly with sensible defaults for modded play, without manual configuration.</p>
-          </article>
-          <article class="benefit-card">
-            <img class="value-icon" src="./assets/feature-instance-management.svg" alt="Stable mod management icon" loading="lazy" />
-            <h2>Stable mod management</h2>
-            <p>Keep instances isolated and organized, so testing mods does not break your main setup.</p>
-          </article>
-          <article class="benefit-card">
-            <img class="value-icon" src="./assets/feature-sync-cloud.svg" alt="Cloud sync icon" loading="lazy" />
-            <h2>Your setup, everywhere</h2>
-            <p>Switch between devices without rebuilding your launcher setup.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Device sync feature panel -->
-      <section class="card split-panel sync-panel">
-        <div class="panel-copy">
-          <p class="kicker">Sync across devices</p>
-          <h2>Sync your setup across devices</h2>
-          <p class="lead">Fishbattery keeps your setup consistent across devices when you sign in.</p>
-          <ul class="clean-list">
-            <li>Sync your instances and mod lists</li>
-            <li>Keep video, memory, and launcher settings consistent</li>
-            <li>Premium includes up to 10 cloud synced worlds with 40 GB total storage</li>
-            <li>Move to another PC and continue where you left off</li>
-          </ul>
-          <p class="panel-note">Your setup stays familiar, with no repeated setup work. Premium also adds larger world sync storage for long-running modded worlds.</p>
-        </div>
-        <div class="panel-visual">
-          <img
-            class="preview-clickable"
-            src="./assets/launcher-sync.webp"
-            alt="Fishbattery sync and instance setup preview"
-            loading="lazy" width="538" height="239" />
-        </div>
-      </section>
-
-      <!-- Theme customization panel -->
-      <section class="card split-panel themes-panel">
-        <div class="panel-copy">
-          <p class="kicker">Customization</p>
-          <h2>Customizable themes and UI</h2>
-          <p class="lead">Adjust how the launcher looks and feels to match your preferences.</p>
-          <div class="theme-pills" aria-label="Theme examples">
-            <span>Ocean</span>
-            <span>OLED</span>
-            <span>Creeper</span>
-            <span>Custom accent</span>
-            <span>Transparency controls</span>
-            <span>Adjustable layout</span>
+        <section>
+          <div class="wrap">
+            <div class="home-split">
+              <div class="panel">
+                <h3>Free and open source</h3>
+                <p>
+                  The launcher is free and licensed under GPL-3.0. Read the code, report issues or send a pull request on GitHub.
+                  Not affiliated with Mojang or Microsoft.
+                </p>
+                <a class="text-link" href="https://github.com/fishbatteryapp/FishbatteryLauncher" target="_blank" rel="noreferrer">View on GitHub</a>
+              </div>
+              <div class="panel">
+                <h3>Premium is optional</h3>
+                <p>
+                  Everything above works without paying. Premium adds up to 10 cloud-synced worlds with 40 GB of storage,
+                  world version history, extra themes and capes, and removes ads.
+                </p>
+                <a class="text-link" href="./pricing.html">See pricing</a>
+              </div>
+            </div>
           </div>
-          <p class="panel-note">Simple controls, no plugins required.</p>
-        </div>
-        <div class="panel-visual">
-          <img
-            class="preview-clickable"
-            src="./assets/launcher-themes.webp"
-            alt="Fishbattery launcher theme customization screen"
-            loading="lazy" width="1600" height="900" />
-        </div>
-      </section>
+        </section>
 
-      <!-- Mid-page CTA -->
-      <section class="card cta-mid">
-        <div class="cta-copy">
-          <h2>Start playing in under 1 minute</h2>
-          <p class="hint">Install the launcher, create or import an instance, and launch.</p>
-        </div>
-      </section>
+        <section id="download">
+          <div class="wrap">
+            <div class="section-head">
+              <h2>Download Fishbattery</h2>
+              <p>No account needed to start. Sign in later to sync.</p>
+            </div>
+            <div class="platforms">
+              <div class="platform">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7-1v7H3zM11 4.4l10-1.4v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z" /></svg>
+                <h3>Windows</h3>
+                <p class="meta">64-bit installer</p>
+                <a class="btn" href="./download.html">Download</a>
+              </div>
+              <div class="platform">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M2 20h20" /></svg>
+                <h3>macOS</h3>
+                <p class="meta">Beta · Apple Silicon and Intel</p>
+                <a class="btn" href="./beta.html">Get the beta</a>
+              </div>
+              <div class="platform">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9l3 3-3 3M12 15h5" /></svg>
+                <h3>Linux</h3>
+                <p class="meta">Beta · AppImage and .deb</p>
+                <a class="btn" href="./beta.html">Get the beta</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
 
-      <!-- Performance-focused messaging -->
-      <section class="card performance-panel">
-        <p class="kicker">Performance</p>
-        <h2>Performance-focused by default</h2>
-        <div class="perf-grid">
-          <article>
-            <h3>Optimized defaults</h3>
-            <p>Pre-configured settings for common modded setups.</p>
-          </article>
-          <article>
-            <h3>Works across hardware</h3>
-            <p>Runs well on both high-end and lower-end systems.</p>
-          </article>
-          <article>
-            <h3>Consistency first</h3>
-            <p>Consistent defaults help performance stay stable across instances.</p>
-          </article>
-        </div>
-      </section>
+      <div class="wrap home-end">
+        <!-- Sponsored placement -->
+        <section class="card sponsored-slot" data-ad-placement="website-home-main">
+          <p class="kicker sponsored-kicker">Sponsored</p>
+          <div class="sponsored-adsense-wrap">
+            <ins class="adsbygoogle"
+                style="display:block"
+                data-ad-format="fluid"
+                data-ad-layout-key="-fb+5w+4e-db+86"
+                data-ad-client="ca-pub-8826985281954941"
+                data-ad-slot="9144821565">
+            </ins>
+          </div>
+          <div class="actions">
+            <a class="btn sponsored-upgrade" href="./pricing.html">Go ad-free with Premium</a>
+          </div>
+        </section>
 
-      <!-- Comparison table -->
-      <section class="card compare-panel" id="why-switch">
-        <p class="kicker">Why switch?</p>
-        <h2>Less setup, more play</h2>
-        <div class="compare-table" role="table" aria-label="Fishbattery versus other launchers">
-          <div class="compare-head" role="row">
-            <span role="columnheader">Fishbattery</span>
-            <span role="columnheader">Other launchers</span>
-          </div>
-          <div class="compare-row" role="row">
-            <span role="cell">2-click setup</span>
-            <span role="cell">Manual setup</span>
-          </div>
-          <div class="compare-row" role="row">
-            <span role="cell">Built-in optimization</span>
-            <span role="cell">User config required</span>
-          </div>
-          <div class="compare-row" role="row">
-            <span role="cell">Sync for instances, mods, and settings</span>
-            <span role="cell">Mostly device-local</span>
-          </div>
-          <div class="compare-row" role="row">
-            <span role="cell">Custom UI themes and accents</span>
-            <span role="cell">Limited customization</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Product summary -->
-      <section class="card creator-panel about-panel">
-        <p class="kicker">About</p>
-        <h2>Fishbattery Launcher</h2>
+        <!-- Global legal footer -->
+        <footer class="card legal-footer">
+          <div class="legal-main">
+            <strong>Fishbattery Launcher</strong>
       
-        <p class="lead">
-          Fishbattery is a free, open-source Minecraft launcher focused on ease of use, performance, and customization.
-        </p>
-        <p class="lead">
-          Manage instances, install modpacks, and keep your setup consistent across devices.
-        </p>
-      
-        <div class="about-actions">
-          <a class="btn subtle" href="./docs.html">
-            <span class="btn-title">Documentation</span>
-            <span class="btn-sub">Setup, mod installation, optimization tips</span>
-          </a>
-      
-          <a class="btn subtle" href="./blog.html">
-            <span class="btn-title">Blog</span>
-            <span class="btn-sub">Updates, performance guides, insights</span>
-          </a>
-      
-          <a class="btn subtle" href="./help.html">
-            <span class="btn-title">Help & FAQ</span>
-            <span class="btn-sub">Troubleshooting and common issues</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- Download CTA -->
-      <section class="card download-home" id="download">
-        <p class="kicker">Download</p>
-        <h2>Get started</h2>
-        <p class="lead">Download the latest version and start playing.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="./download.html">Download for Windows</a>
-          <a class="btn" href="./download.html">All downloads</a>
-          <a class="btn" href="https://github.com/fishbatteryapp/FishbatteryLauncher" target="_blank" rel="noreferrer">View on GitHub</a>
-          <a class="btn show-logged-in hidden" href="./account.html">Account settings</a>
-        </div>
-        <p class="hint">Free and open source. No account required to get started.</p>
-      </section>
-
-      <!-- Sponsored placement -->
-      <section class="card sponsored-slot" data-ad-placement="website-home-main">
-        <p class="kicker sponsored-kicker">Sponsored</p>
-        <div class="sponsored-adsense-wrap">
-          <ins class="adsbygoogle"
-              style="display:block"
-              data-ad-format="fluid"
-              data-ad-layout-key="-fb+5w+4e-db+86"
-              data-ad-client="ca-pub-8826985281954941"
-              data-ad-slot="9144821565">
-          </ins>
-        </div>
-        <div class="actions">
-          <a class="btn sponsored-upgrade" href="./pricing.html">Go ad-free with Premium</a>
-        </div>
-      </section>
-
-      <!-- Global legal footer -->
-      <footer class="card legal-footer">
-        <div class="legal-main">
-          <strong>Fishbattery Launcher</strong>
-      
-          <div class="legal-links">
-            <a href="./download.html">Download</a>
-            <a href="./pricing.html">Pricing</a>
-            <a href="./docs.html">Docs</a>
-            <a href="./help.html">Help</a>
-            <span class="sep">•</span>
-            <a href="./terms.html">Terms</a>
-            <a href="./privacy.html">Privacy</a>
-            <a href="./legal.html">Legal</a>
-            <span class="sep">•</span>
-            <a href="https://discord.gg/yT5zRsRXsf" target="_blank" rel="noreferrer">Discord</a>
-            <a href="https://modrinth.com/user/Fishbattery" target="_blank" rel="me noreferrer">Modrinth</a>
-            <a href="https://github.com/fishbatteryapp" target="_blank" rel="me noreferrer">GitHub</a>
-            <a href="https://dk.linkedin.com/company/fishbattery" target="_blank" rel="me noreferrer">LinkedIn</a>
+            <div class="legal-links">
+              <a href="./download.html">Download</a>
+              <a href="./pricing.html">Pricing</a>
+              <a href="./docs.html">Docs</a>
+              <a href="./help.html">Help</a>
+              <span class="sep">•</span>
+              <a href="./terms.html">Terms</a>
+              <a href="./privacy.html">Privacy</a>
+              <a href="./legal.html">Legal</a>
+              <span class="sep">•</span>
+              <a href="https://discord.gg/yT5zRsRXsf" target="_blank" rel="noreferrer">Discord</a>
+              <a href="https://modrinth.com/user/Fishbattery" target="_blank" rel="me noreferrer">Modrinth</a>
+              <a href="https://github.com/fishbatteryapp" target="_blank" rel="me noreferrer">GitHub</a>
+              <a href="https://dk.linkedin.com/company/fishbattery" target="_blank" rel="me noreferrer">LinkedIn</a>
+            </div>
           </div>
-        </div>
       
-        <div class="legal-copy">
-          <span>© Fishbattery • Based in Denmark</span>
-          <span>Not affiliated with Mojang or Microsoft.</span>
-        </div>
-      </footer>
-    </main>
+          <div class="legal-copy">
+            <span>© Fishbattery • Based in Denmark</span>
+            <span>Not affiliated with Mojang or Microsoft.</span>
+          </div>
+        </footer>
+      </div>
+    </div>
     <!-- Shared consent/nav + page logic -->
     <script src="./config.js"></script>
     <script src="./analytics.js" defer></script>
