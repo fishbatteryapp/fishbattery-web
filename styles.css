@@ -1,3 +1,23 @@
+/* Self-hosted fonts (SIL Open Font License, see assets/fonts/OFL.txt). */
+@font-face {
+  font-family: "Figtree";
+  src: url("./assets/fonts/figtree-latin-wght.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jetbrains-mono-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jetbrains-mono-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
 /* -------------------------------------------------------------------------- */
 /* Theme tokens and global color system                                       */
 /* -------------------------------------------------------------------------- */
@@ -3217,4 +3237,191 @@ input[type="file"]::-webkit-file-upload-button:hover {
 .referral-rules ul {
   margin: 0.5rem 0 0;
   padding-left: 1.2rem;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* 2026 redesign: shared theme                                                */
+/* Deep-sea neutral ramp, one light-cyan accent, Figtree + JetBrains Mono.    */
+/* Loaded last so it restyles every page; page-specific rules come later.     */
+/* -------------------------------------------------------------------------- */
+:root {
+  --bg-deep: #050c12;
+  --bg: #08121a;
+  --bg-0: #08121a;
+  --bg-1: #0d1922;
+  --card: #0d1922;
+  --raised: #142330;
+  --line: rgba(234, 244, 248, 0.08);
+  --line-strong: rgba(234, 244, 248, 0.14);
+  --text: #eaf2f5;
+  --text-2: #a6b8c3;
+  --text-3: #7f95a2;
+  --muted: #a6b8c3;
+  --accent: #6fd3ff;
+  --accent-2: #6fd3ff;
+  --accent-ink: #04121c;
+  --positive: #4cc38a;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --max: 1200px;
+}
+
+html,
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The ocean photo stays, under a dark scrim so content reads on a calm surface.
+   body[class] beats the older per-page .bg rules. */
+.bg,
+body[class] .bg {
+  background:
+    linear-gradient(180deg, rgba(5, 12, 18, 0.72) 0%, rgba(8, 18, 26, 0.92) 420px, var(--bg) 900px),
+    url("./assets/background-ocean.webp") center top / 100% auto no-repeat,
+    var(--bg);
+}
+
+.page {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 0 32px 0;
+  gap: 16px;
+}
+
+/* Plain raised surfaces with a hairline, no glass or glow. */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+html.low-perf .card { background: var(--card); }
+html.low-perf .topbar.card,
+html.low-perf .legal-footer.card { background: transparent; }
+
+h1, h2, h3 { font-weight: 500; }
+
+/* Plain links in page content: the accent, never the browser's default purple. */
+.card:not(.topbar):not(.legal-footer) a:not([class]),
+.card:not(.topbar):not(.legal-footer) a:not([class]):visited { color: var(--accent); text-underline-offset: 2px; }
+.card:not(.topbar):not(.legal-footer) a:not([class]):hover { color: #8ddcff; }
+h1 { letter-spacing: -0.02em; }
+
+.kicker {
+  color: var(--text-3);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Top navigation: text links on the page, not a card. */
+.topbar,
+.topbar.card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  min-height: 72px;
+  padding: 0;
+  gap: 24px;
+}
+.top-left { gap: 32px; }
+.brand { font-weight: 600; font-size: 1rem; }
+.brand::before { filter: none; }
+.top-links { gap: 24px; }
+.top-links a {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 150ms var(--ease);
+}
+.top-links a:hover,
+.top-links a.active { color: var(--text); border: 0; }
+.topbar .actions { align-items: center; gap: 20px; }
+.nav-login {
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+.nav-login:hover { color: var(--text); }
+
+.account-pill {
+  border-radius: 8px;
+  border-color: var(--line-strong);
+  background: var(--raised);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+.account-avatar,
+.account-avatar-fallback { border-color: var(--line-strong); background: var(--raised); }
+
+/* Buttons: radius 8, one filled accent, everything else a quiet raised surface. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  color: var(--text);
+  font: 500 15px/1.2 var(--sans);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+}
+.btn:hover { background: #1a2c3b; border-color: var(--line-strong); }
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-primary:hover { background: #8ddcff; border-color: transparent; }
+.btn-lg { min-height: 48px; padding: 0 20px; font-size: 16px; }
+.btn svg { width: 18px; height: 18px; }
+.btn-danger { background: rgba(76, 20, 24, 0.68); border-color: rgba(233, 99, 99, 0.45); color: #ffd7dc; }
+
+.hint { color: var(--text-3); }
+.output { font-family: var(--mono); }
+
+/* Footer: a hairline and quiet links, not a card. */
+.legal-footer,
+.legal-footer.card {
+  margin-top: auto;
+  padding: 32px 0 40px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.legal-main > strong { font-weight: 600; font-size: 1rem; }
+.legal-links a { color: var(--text-2); }
+.legal-links a:hover { color: var(--text); }
+.legal-copy { color: var(--text-3); }
+
+@media (max-width: 680px) {
+  .page,
+  .page.narrow { padding: 0 20px; }
+  .topbar,
+  .topbar.card { padding: 12px 0; gap: 12px; }
+  .top-links { gap: 8px 20px; }
+  .top-links a { padding: 0; }
 }
