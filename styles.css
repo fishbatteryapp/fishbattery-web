@@ -3273,3 +3273,13 @@ main.page > section.card:not(.legal-content) > :is(.kicker, h2, .hint, .section-
 .consent-banner-copy p { font-size: 0.875rem; }
 .consent-banner .btn { min-height: 32px; padding: 0 12px; font-size: 14px; }
 @media (max-width: 640px) { .consent-banner { left: 1rem; bottom: 1rem; } }
+
+/* Sign in: one centred column, Google or email */
+.auth-shell { max-width: 400px; }
+.auth-shell > :is(.kicker, h1) { text-align: center; }
+.auth-mode-switch { justify-content: center; }
+.auth-mode-switch .btn { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.auth-shell .auth-subtitle { text-align: center; font-size: 0.875rem; font-weight: 400; color: var(--text-2); margin: 4px 0 0; }
+.auth-provider-google { min-height: 40px; border-radius: 8px; }
+.auth-shell > .actions:not(.auth-mode-switch) { justify-content: center; }
+.auth-shell > .hint { text-align: center; }
