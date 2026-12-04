@@ -193,11 +193,9 @@
   height: 32px;
   border-radius: 8px;
   flex: none;
-  display: grid;
-  place-items: center;
-  font: 600 13px/1 var(--sans);
-  color: #fff;
+  object-fit: cover;
 }
+.icon-logo { border-radius: 0; object-fit: contain; }
 .count { color: var(--text-3); font: 400 13px/1 var(--mono); }
 
 /* Sync: the same worlds on two devices. */
