@@ -74,11 +74,9 @@
     if (twoFactorInput) twoFactorInput.value = "";
     modeLoginBtn.classList.toggle("btn-primary", !register);
     modeRegisterBtn.classList.toggle("btn-primary", register);
-    modeLoginBtn.classList.toggle("btn", register);
-    modeRegisterBtn.classList.toggle("btn", !register);
     submitBtn.textContent = register ? "Create account" : "Sign in";
     authHeading.textContent = register ? "Create account" : "Sign in";
-    passwordSubtitle.textContent = register ? "Or create an account yourself" : "Or use a password";
+    passwordSubtitle.textContent = register ? "Or sign up with email" : "Or sign in with email";
     write(register ? "Create your account to get started." : "Sign in with your account.");
   }
 
