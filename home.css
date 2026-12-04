@@ -64,7 +64,9 @@
 }
 .home-hero-copy {
   position: relative;
-  max-width: 640px;
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
 }
 .home-hero h1 {
   margin: 0;
@@ -74,14 +76,16 @@
   letter-spacing: -0.03em;
 }
 .home-hero-sub {
-  margin: 24px 0 0;
-  max-width: 34rem;
+  margin: 24px auto 0;
+  max-width: 36rem;
+  text-wrap: balance;
   color: var(--text-2);
   font-size: 19px;
   line-height: 1.55;
 }
 .home-hero-actions {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 24px;
   margin-top: 32px;
@@ -275,7 +279,7 @@
   .f-import .count, .f-packs .tag { display: none; }
   .home-hero h1 { font-size: 34px; letter-spacing: -0.02em; }
   .home-hero-sub { font-size: 17px; }
-  .home-hero-actions { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .home-hero-actions { flex-direction: column; align-items: center; gap: 16px; }
   .home-hero-shot { margin-top: 48px; margin-bottom: -48px; border-radius: 10px; }
   .home-hero-bottom { height: 48px; }
   .home main > section { padding-top: 80px; }
@@ -301,5 +305,5 @@
 /* The shared top bar stacks on small screens, so it sits in the flow there. */
 @media (max-width: 680px) {
   .home-nav { position: relative; }
-  .home-hero { padding-top: 16px; }
+  .home-hero { padding-top: 40px; }
 }
