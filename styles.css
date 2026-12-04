@@ -3202,3 +3202,74 @@ html.low-perf .bg { position: absolute; }
 }
 :where(.card) :where(p, ul, ol, table, div) + :where(h2, h3) { margin-top: 24px; }
 :where(.card) :where(p, li) { max-width: 72ch; }
+
+/* -------------------------------------------------------------------------- */
+/* Second pass: one surface per page, centred titles                          */
+/* -------------------------------------------------------------------------- */
+/* Page titles are centred on every page, like the home hero. */
+.topbar + header.card { text-align: center; }
+.topbar + header.card .lead,
+.topbar + header.card > p:not(.kicker) { margin-left: auto; margin-right: auto; }
+.topbar + header.card :is(.actions, .hero-actions) { justify-content: center; }
+
+/* Sections are open, separated by a hairline instead of sitting in boxes. */
+main.page > section.card:not(.legal-footer):not(.sponsored-slot) {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 40px 0 8px;
+  margin-top: 16px;
+}
+main.page > header.card:not(.topbar) + section.card { border-top: 0; padding-top: 8px; margin-top: 0; }
+
+/* Section titles are centred too; the text under them stays left-aligned in a centred column. */
+main.page > section.card:not(.legal-content) > :is(.kicker, h2, .hint, .section-sub) { text-align: center; margin-left: auto; margin-right: auto; }
+.legal-content { max-width: 760px; width: 100%; margin-left: auto; margin-right: auto; }
+.legal-content :is(p, ul, ol, table, pre, div) + h2 { margin-top: 24px; }
+.legal-content h3 { margin-top: 8px; }
+
+/* Download page */
+.download-showcase, .download-options { text-align: center; background: transparent; padding-left: 0; padding-right: 0; }
+.download-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px auto 0;
+  max-width: 1080px;
+  text-align: left;
+}
+.download-shot-wide { grid-column: 1 / -1; }
+.download-shots .download-shot { background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.download-shots .download-shot-image { border: 1px solid var(--line); border-radius: 8px; }
+.download-shots .download-shot:hover .download-shot-image { transform: none; filter: brightness(1.05); }
+.download-shots .download-shot figcaption { border: 0; padding: 8px 0 0; color: var(--text-2); font-size: 0.875rem; }
+@media (max-width: 680px) { .download-shots { grid-template-columns: 1fr; } }
+.download-platforms { border: 0; border-radius: 0; gap: 16px; }
+.download-platform { background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.download-platform + .download-platform { border: 1px solid var(--line); }
+.download-platform-active { background: var(--card); }
+
+/* Blog: a list, not a stack of boxes. */
+.blog-release { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 20px 0; }
+.blog-release:first-child { padding-top: 4px; }
+.blog-release:last-child { border-bottom: 0; }
+
+/* Cookie banner: a small card in the corner instead of a slab over the page. */
+.consent-banner {
+  left: 24px;
+  right: auto;
+  bottom: 24px;
+  transform: none;
+  width: min(400px, calc(100vw - 2rem));
+  border-radius: 8px;
+  padding: 16px;
+  gap: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+.consent-banner-title { font-size: 1rem; font-weight: 600; }
+.consent-banner-copy p { font-size: 0.875rem; }
+.consent-banner .btn { min-height: 32px; padding: 0 12px; font-size: 14px; }
+@media (max-width: 640px) { .consent-banner { left: 1rem; bottom: 1rem; } }
