@@ -14,12 +14,12 @@
   let period = "monthly";
   let prices = null; // { monthly, yearly } from the API, or null
 
-  function formatMoney(amountMinor, currency) {
+  // Formats an amount people see (e.g. 49, not 4900) in a currency.
+  function formatMoney(value, currency) {
     const code = String(currency || "").toUpperCase();
     try {
-      const formatter = new Intl.NumberFormat(undefined, { style: "currency", currency: code });
-      const digits = formatter.resolvedOptions().maximumFractionDigits;
-      const value = amountMinor / Math.pow(10, digits);
+      const digits = new Intl.NumberFormat(undefined, { style: "currency", currency: code }).resolvedOptions()
+        .maximumFractionDigits;
       // Drop ".00" on whole amounts (e.g. "€40" rather than "€40.00").
       const whole = Number.isInteger(value);
       return new Intl.NumberFormat(undefined, {
@@ -29,8 +29,14 @@
         maximumFractionDigits: digits
       }).format(value);
     } catch {
-      return `${(amountMinor / 100).toFixed(2)} ${code}`;
+      return `${value.toFixed(2)} ${code}`;
     }
+  }
+
+  // The API sends `value` (what people see); older API versions only sent `amount` in cents.
+  function majorUnits(price) {
+    const value = Number(price.value);
+    return Number.isFinite(value) ? value : Number(price.amount) / 100;
   }
 
   function periodLabel(price) {
@@ -56,7 +62,7 @@
     }
     const price = prices[period];
     if (freePriceEl) freePriceEl.textContent = formatMoney(0, price.currency);
-    priceEl.textContent = formatMoney(price.amount, price.currency);
+    priceEl.textContent = formatMoney(majorUnits(price), price.currency);
     periodEl.textContent = periodLabel(price);
 
     const monthly = prices.monthly;
@@ -66,7 +72,7 @@
       monthly.interval === "month" && monthly.intervalCount === 1 &&
       yearly.interval === "year" && yearly.intervalCount === 1;
     if (period === "yearly" && comparable) {
-      const perMonth = Math.round(yearly.amount / 12);
+      const perMonth = Math.round((majorUnits(yearly) / 12) * 100) / 100;
       const saving = Math.round((1 - yearly.amount / (monthly.amount * 12)) * 100);
       noteEl.textContent =
         `That's ${formatMoney(perMonth, yearly.currency)} a month` +
@@ -123,7 +129,9 @@
   async function loadPlans() {
     for (const base of window.FishbatteryConfig.getApiBases()) {
       try {
-        const res = await fetch(`${base}/v1/billing/plans`);
+        const country = window.FishbatteryConfig.visitorCountry();
+        const query = country ? `?country=${encodeURIComponent(country)}` : "";
+        const res = await fetch(`${base}/v1/billing/plans${query}`);
         if (!res.ok) continue;
         const data = await res.json();
         window.FishbatteryConfig.rememberApiBase(base);
